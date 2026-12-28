@@ -4,25 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102454">
-<title>ACC Family Fundraising | Live Zoom Presentation</title>
+<script>
+  (function() {
+    if (window.location.hostname === 'business.accprivateschool.com') {
+      window.location.replace('/business.html');
+    }
+  })();
+</script>
+<title>Virtual Branding Agency — Live Business Overview</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#f8f5eb;min-height:100vh;color:#172033;line-height:1.6}
 header{background:#102454;color:#fff;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:.75rem;border-bottom:3px solid #e8bd24;box-shadow:0 2px 20px rgba(16,36,84,.15)}
-.mark{background:#e8bd24;color:#102454;font-weight:800;padding:.35rem .7rem;border-radius:6px;font-size:.85rem;letter-spacing:.5px}
-main{max-width:540px;margin:2rem auto;padding:0 1.25rem}
+.logo-small{height:32px;width:auto;border-radius:4px;background:#fff;padding:2px}
+main{max-width:560px;margin:2rem auto;padding:0 1.25rem}
 .intro{text-align:center;margin-bottom:1.75rem}
 .eyebrow{color:#c99c10;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem}
 h1{font-size:1.65rem;font-weight:800;color:#102454;margin-bottom:.75rem;line-height:1.25}
 .subtitle{color:#1f3f91;font-size:1.1rem;font-weight:600;margin-bottom:1rem}
-.tagline{background:linear-gradient(135deg,#102454,#1f3f91);color:#fff;padding:1.25rem;border-radius:12px;margin:1.25rem 0;text-align:center}
-.tagline .you-refer{font-size:1.35rem;font-weight:800;color:#e8bd24;margin-bottom:.25rem}
-.tagline p{font-size:.95rem;color:#e8e8e8;margin:0}
-.time{background:#fff;border:2px solid rgba(232,189,36,.35);border-radius:12px;padding:1.25rem;color:#1f3f91;font-weight:600;font-size:1rem;line-height:1.7;margin-top:1rem}
-.time .join{color:#102454;font-weight:700;font-size:.95rem;margin-top:.5rem}
+.event-card{background:#fff;border:2px solid rgba(232,189,36,.45);border-radius:14px;padding:1.5rem;margin-top:1.25rem;text-align:left;box-shadow:0 4px 20px rgba(16,36,84,.08)}
+.event-card .event-badge{display:inline-block;background:linear-gradient(135deg,#102454,#1f3f91);color:#e8bd24;padding:.35rem 1rem;border-radius:50px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem}
+.event-card .event-badge.ss{background:linear-gradient(135deg,#7c1d1d,#b83636);color:#fff;border:2px solid #e8bd24}
+.event-card h2{font-size:1.15rem;font-weight:700;color:#102454;margin-bottom:.25rem}
+.event-card .presenter{font-size:.9rem;color:#667085;margin-bottom:.75rem}
+.event-card .event-date{font-size:1rem;font-weight:600;color:#1f3f91;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.event-card .event-date .icon{font-size:1.1rem}
+.tz-block{background:#f0f4ff;border-radius:10px;padding:1rem}
+.tz-block .tz-title{font-size:.75rem;font-weight:700;color:#102454;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.6rem}
+.tz-row{display:flex;align-items:center;gap:.5rem;font-size:.92rem;color:#1f3f91;margin:.35rem 0;padding:.25rem 0;border-bottom:1px solid rgba(201,162,39,.1)}
+.tz-row:last-child{border-bottom:none}
+.tz-row .flag{font-size:1.15rem;min-width:28px;text-align:center}
+.tz-row .label{font-weight:600;min-width:70px}
+.tz-row .time{color:#102454;font-weight:700;flex:1}
+.tz-row .next-day{font-size:.75rem;color:#c94f78;font-weight:600;margin-left:.35rem}
+.event-card .join-instruction{background:linear-gradient(135deg,#f8f5eb,#f0f4ff);border-radius:10px;padding:.9rem 1rem;margin-top:1rem;font-size:.9rem;font-weight:600;color:#102454;text-align:center;border-left:4px solid #e8bd24}
+.super-saturday{display:none}
 form{background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 4px 24px rgba(16,36,84,.08)}
-.privacy-notice{background:#f0f4ff;border:1px solid #d0d8f0;border-radius:10px;padding:1rem;margin-bottom:1.25rem;font-size:.88rem;color:#1f3f91;line-height:1.55}
-.privacy-notice strong{display:block;margin-bottom:.25rem;color:#102454}
+.privacy-wrap{position:relative;display:inline-block;margin-bottom:1.25rem}
+.privacy-trigger{display:inline-flex;align-items:center;gap:.35rem;background:#f0f4ff;border:1px solid #d0d8f0;border-radius:20px;padding:.35rem .85rem;font-size:.82rem;color:#1f3f91;cursor:pointer;transition:background .2s}
+.privacy-trigger:hover{background:#e2e8ff}
+.privacy-bubble{display:none;position:absolute;left:0;bottom:calc(100% + 8px);width:280px;background:#fff;border:1px solid #d0d8f0;border-radius:10px;padding:.75rem 1rem;font-size:.82rem;color:#1f3f91;line-height:1.55;box-shadow:0 8px 24px rgba(16,36,84,.12);z-index:100}
+.privacy-bubble::after{content:"";position:absolute;left:24px;bottom:-6px;width:10px;height:10px;background:#fff;border-right:1px solid #d0d8f0;border-bottom:1px solid #d0d8f0;transform:rotate(45deg)}
+.privacy-wrap.active .privacy-bubble{display:block}
+.privacy-wrap.active .privacy-trigger{background:#e2e8ff}
 label{display:block;margin-bottom:.35rem;font-weight:600;font-size:.9rem;color:#102454}
 input{display:block;width:100%;padding:.85rem 1rem;border:1.5px solid #d1d5db;border-radius:8px;font:inherit;font-size:1rem;margin-bottom:1.25rem;transition:border-color .2s}
 input:focus{outline:none;border-color:#e8bd24;box-shadow:0 0 0 3px rgba(232,189,36,.15)}
@@ -44,44 +68,71 @@ button[type=submit]:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .calendar-btn{display:inline-block;padding:.85rem 1rem;background:#fff;color:#102454;border:2px solid #102454;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;transition:all .15s;text-align:center}
 .calendar-btn:hover{background:#102454;color:#e8bd24}
 .calendar-btn .icon{font-size:1.2rem;display:block;margin-bottom:4px}
-.disclaimer{background:#fff;border-top:3px solid #e8bd24;padding:1.25rem;margin-top:2rem;border-radius:0 0 12px 12px}
-.disclaimer h3{color:#8a6d1f;font-size:.95rem;margin-bottom:.5rem}
+.success{text-align:left}
+.success.show{display:block}
+.success-header{text-align:center;margin-bottom:1.5rem}
+.success-header h2{color:#102454;font-size:1.5rem;margin-bottom:.25rem}
+.success-header .overview{color:#1f3f91;font-weight:600;font-size:1rem;margin-bottom:.25rem}
+.success-header .date-display{background:#fff;border:2px solid rgba(232,189,36,.35);border-radius:10px;padding:1rem;text-align:center;margin:.75rem 0}
+.success-header .date-display .date-text{color:#102454;font-weight:700;font-size:1.1rem}
+.success-header .date-display .time-text{color:#1f3f91;font-size:.9rem;margin-top:.25rem}
+.success-header .email-note{color:#4a5568;font-size:.85rem;margin-top:.5rem}
+.steps{display:flex;flex-direction:column;gap:1.25rem;margin-top:1.25rem}
+.step{background:#fff;border-radius:12px;padding:1.25rem;box-shadow:0 2px 12px rgba(16,36,84,.06)}
+.step-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.step-number{width:28px;height:28px;background:#102454;color:#e8bd24;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.step-title{font-weight:700;font-size:1rem;color:#102454}
+.step p{color:#4a5568;font-size:.88rem;line-height:1.55;margin:0 0 .5rem}
+.step a{color:#1f3f91;text-decoration:underline}
+.calendar-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:.5rem}
+.calendar-pill{display:inline-flex;align-items:center;gap:.35rem;background:#f0f4ff;border:1px solid #d0d8f0;border-radius:20px;padding:.35rem .85rem;font-size:.82rem;color:#1f3f91;text-decoration:none;transition:background .2s}
+.calendar-pill:hover{background:#e2e8ff}
+.zoom-btn-wrap{text-align:center;margin-top:1rem}
+.help-note{text-align:center;color:#667085;font-size:.85rem;margin-top:1.25rem}
+.disclaimer{background:#fff;border-top:3px solid #e8bd24;padding:1.25rem;margin-top:1.5rem;border-radius:0 0 12px 12px}
 .disclaimer p{color:#5a4a2a;font-size:.82rem;line-height:1.6}
 footer.page-footer{text-align:center;padding:1.5rem 1rem;font-size:.85rem;color:#667085}
 .page-footer strong{color:#102454}
-@media(max-width:480px){h1{font-size:1.4rem}.tagline .you-refer{font-size:1.15rem}main{margin:1.25rem auto}form{padding:1.25rem}}
+
+@media(max-width:480px){h1{font-size:1.4rem}main{margin:1.25rem auto}form{padding:1.25rem}.step{padding:1rem}.event-card{padding:1.15rem}.tz-row{flex-wrap:wrap;font-size:.85rem}.event-card h2{font-size:1.05rem}}
 </style>
 </head>
 <body>
 <header>
-<span class="mark" aria-hidden="true">ACC</span>
-<span>ACC Private School NPC</span>
+<img src="/acc-logo.png" alt="ACC" class="logo-small">
+<span>Virtual Branding Agency — Live Business Overview</span>
 </header>
 
 <main>
 <div class="intro" id="introSection">
-<p class="eyebrow">LIVE Opportunity Presentation</p>
-<h1>What would additional income mean for your family?</h1>
-<p class="subtitle">Discover how our ACC Family Fundraising Initiative offers you the opportunity to start your own Virtual Branding Agency while supporting our school.</p>
+<p class="eyebrow">LIVE BUSINESS OPPORTUNITY PRESENTATION</p>
+<h1>Make 2027 the year that counts.</h1>
+<p class="subtitle">Discover how to start your own Virtual Branding Agency. Low start-up costs. No inventory. No design experience required.</p>
 
-<div class="tagline">
-<div class="you-refer">YOU Refer. WE Design. YOU Get Paid in ONE SECOND.</div>
-<p>No design experience required. Join us for a special presentation and discover whether this opportunity is a good fit for you and your family.</p>
-</div>
+<div id="superSaturdayBanner" style="display:none"></div>
 
-<div class="time">
-📅 Tuesday, 15 December 2026<br>
-⏰ 7:00 pm South African Time 🇿🇦<br>
-💻 Live on Zoom<br>
-<div class="join">Please join at 6:50 pm</div>
+<div class="event-card" id="eventTime">
+  <div id="eventBadge" class="event-badge">LIVE Business Overview</div>
+  <h2 id="eventTitle">Come see for yourself.</h2>
+
+  <div class="event-date"><span class="icon">📅</span> <span id="eventDate">Loading...</span></div>
+  <div class="tz-block" id="tzBlock">
+    <div class="tz-title">Your local time</div>
+    <div class="tz-row"><span class="flag">🇿🇦</span><span class="label">SAST</span><span class="time" id="sastTime">—</span></div>
+    <div class="tz-row"><span class="flag">🇺🇸</span><span class="label">Eastern</span><span class="time" id="etTime">—</span><span class="next-day" id="etNextDay"></span></div>
+    <div class="tz-row"><span class="flag">🇦🇺</span><span class="label">AEST</span><span class="time" id="aestTime">—</span><span class="next-day" id="aestNextDay"></span></div>
+  </div>
+  <div class="join-instruction" id="joinTime">Please join 10 minutes early so you can introduce yourself before we begin</div>
 </div>
 </div>
 
 <!-- Registration Form -->
 <form id="regForm" method="post" action="/api/register">
-<div class="privacy-notice">
-<strong>🔒 Your privacy matters to us.</strong>
-ACC Private School NPC respects your privacy. Your personal information will be treated confidentially and used to manage your registration and communicate relevant event information. We will never sell your personal information or add you to a marketing list without your consent. Participation is entirely voluntary and carries no obligation to join the business.
+<div class="privacy-wrap" id="privacyWrap">
+<span class="privacy-trigger" id="privacyTrigger">🔒 Your privacy matters to us</span>
+<div class="privacy-bubble">
+We respect your privacy. Your personal information will be treated confidentially and used to manage your registration and communicate relevant event information. We will never sell your personal information or add you to a marketing list without your consent. Participation is entirely voluntary and carries no obligation.
+</div>
 </div>
 
 <label for="full_name">Full name *</label>
@@ -94,26 +145,53 @@ ACC Private School NPC respects your privacy. Your personal information will be 
 <input id="mobile" type="tel" name="mobile" autocomplete="tel" minlength="7" maxlength="32" placeholder="e.g. +27 82 123 4567">
 
 <div class="consent-box">
-<label><input type="checkbox" name="marketing_consent" value="yes"> I would like to receive updates about future ACC fundraising events and opportunities (optional).</label>
+<label><input type="checkbox" name="marketing_consent" value="yes"> I would like to receive updates about future business presentations and opportunities (optional).</label>
 </div>
 
-<button type="submit" id="submitBtn">YES, RESERVE MY PLACE 💙</button>
+<button type="submit" id="submitBtn">YES, RESERVE MY PLACE</button>
 </form>
 
 <!-- Success State -->
 <div class="success" id="successSection">
+<div class="success-header">
 <h2>✅ You're registered!</h2>
-<p>We've sent your confirmation and Zoom link to your email. Check your inbox (and spam folder just in case).</p>
-<a href="https://us06web.zoom.us/j/8321161036" class="zoom-btn" target="_blank" rel="noopener">Join Zoom Now →</a>
-<br><br>
-<p style="font-size:.9rem;color:#4a5568;margin:1rem 0 .5rem">📅 Add to your calendar:</p>
-<div class="calendar-grid">
-<a href="/api/calendar?type=google" class="calendar-btn"><span class="icon">🗓️</span>Google</a>
-<a href="/api/calendar?type=apple" class="calendar-btn"><span class="icon">📱</span>Apple</a>
-<a href="/api/calendar?type=outlook" class="calendar-btn"><span class="icon">📧</span>Outlook</a>
-<a href="/api/calendar?type=yahoo" class="calendar-btn"><span class="icon">📆</span>Yahoo</a>
+<p class="overview">Virtual Branding Agency — Live Business Overview</p>
+<div class="date-display">
+<div class="date-text" id="successDateFull">Loading...</div>
+<div class="time-text" id="successTimeText" style="color:#102454;font-weight:600;margin-top:.35rem">Loading...</div>
+<div class="time-text" id="successJoinText">Please join 10 minutes early so you can introduce yourself before we begin</div>
 </div>
-<p style="margin-top:1.5rem;font-size:.9rem">See you Tuesday at 6:50 pm SAST!</p>
+<p class="email-note">We've emailed your confirmation and Zoom link. If you don't see it, check your spam or junk folder.</p>
+</div>
+
+<div class="steps">
+<div class="step">
+<div class="step-header"><span class="step-number">1</span><span class="step-title">Add it to your calendar</span></div>
+<p>Choose your calendar and tap Save when it opens. Your calendar invitation will include the Zoom link so it's easy to find on the day.</p>
+<div class="calendar-row">
+<a href="/api/calendar?type=google" class="calendar-pill">🗓️ Google</a>
+<a href="/api/calendar?type=apple" class="calendar-pill">📱 Apple</a>
+<a href="/api/calendar?type=outlook" class="calendar-pill">📧 Outlook</a>
+<a href="/api/calendar?type=yahoo" class="calendar-pill">📆 Yahoo</a>
+</div>
+<p style="margin-top:.5rem;font-size:.85rem"><a href="#" id="storyLink">See how it works while you wait →</a></p>
+</div>
+
+<div class="step">
+<div class="step-header"><span class="step-number">2</span><span class="step-title">Get Zoom ready</span></div>
+<p>First time using Zoom? <a href="https://zoom.us/download" target="_blank" rel="noopener">Download the free Zoom Workplace app</a> before the meeting. If you already have it, you're ready for the next step.</p>
+</div>
+
+<div class="step">
+<div class="step-header"><span class="step-number">3</span><span class="step-title">Join on the day</span></div>
+<p>Open your confirmation email or calendar invitation and tap <strong>Join the Zoom meeting</strong>. If Zoom asks for your name, enter the same first name and surname you used to register so we know who to welcome. If you see a waiting room, stay there and the host will let you in. <a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060732" target="_blank" rel="noopener">Zoom support</a></p>
+<div class="zoom-btn-wrap">
+<a href="#" class="zoom-btn" id="successJoinBtn">Join the Zoom meeting →</a>
+</div>
+</div>
+</div>
+
+<p class="help-note">Need a hand? Reply to your confirmation email and we'll help you get ready.</p>
 </div>
 
 <!-- Disclaimer -->
@@ -122,12 +200,217 @@ ACC Private School NPC respects your privacy. Your personal information will be 
 </div>
 
 <footer class="page-footer">
-<p>Thank you for your interest 💙</p>
-<p><strong>Mrs Matilda Cole</strong><br>Founder Director<br>ACC Private School NPC</p>
+<p>Thank you for your interest</p>
+<p><strong>Mrs Matilda Cole</strong><br>Founder Director</p>
 </footer>
 </main>
 
 <script>
+/* ── Schedule Configuration ─────────────────────────────── */
+const SCHEDULE = {
+  weekday: { hour: 19, minute: 0, joinMinutesBefore: 10 },
+  saturday: { usEasternHour: 11, joinMinutesBefore: 10 },
+  graceMinutes: 60
+};
+
+/* ── Timezone Helpers ───────────────────────────────────── */
+function isUSEasternDST(date) {
+  const utcNoon = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 12, 0, 0));
+  const etStr = utcNoon.toLocaleString('en-US', {
+    timeZone: 'America/New_York',
+    hour12: false,
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+  const match = etStr.match(/(\d{2})\/(\d{2})\/(\d{4}), (\d{2}):(\d{2}):(\d{2})/);
+  if (!match) return false;
+  const [, m, d, y, h, min, s] = match;
+  const etDate = new Date(Date.UTC(+y, +m - 1, +d, +h, +min, +s));
+  const offsetHours = (utcNoon - etDate) / (1000 * 60 * 60);
+  return offsetHours === -4;
+}
+
+function getSuperSaturdaySAST(date) {
+  const isDST = isUSEasternDST(date);
+  const utcHour = isDST ? 15 : 16;
+  const sastHour = utcHour + 2;
+  const hour12 = sastHour > 12 ? sastHour - 12 : sastHour;
+  const ampm = sastHour >= 12 ? 'pm' : 'am';
+  return {
+    sastHour, sastMinute: 0,
+    label: `${hour12}:00 ${ampm}`,
+    joinLabel: `${hour12 - 1}:50 ${ampm}`,
+    utcHour, isDST
+  };
+}
+
+function getSASTWeekdayEventUTC(date) {
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 17, 0, 0));
+}
+
+function getSASTSuperSaturdayEventUTC(date) {
+  const ss = getSuperSaturdaySAST(date);
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), ss.utcHour, 0, 0));
+}
+
+function formatEventDate(date) {
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${days[date.getUTCDay()]}, ${date.getUTCDate()} ${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+function getNextEventDate() {
+  const now = new Date();
+  let candidate = new Date(now);
+  for (let i = 0; i < 10; i++) {
+    const day = candidate.getUTCDay();
+    let eventUTC;
+    let isSuperSaturday = false;
+    if (day >= 1 && day <= 5) {
+      eventUTC = getSASTWeekdayEventUTC(candidate);
+    } else if (day === 6) {
+      eventUTC = getSASTSuperSaturdayEventUTC(candidate);
+      isSuperSaturday = true;
+    } else {
+      candidate.setUTCDate(candidate.getUTCDate() + 1);
+      continue;
+    }
+    const graceMs = SCHEDULE.graceMinutes * 60 * 1000;
+    if (now.getTime() < eventUTC.getTime() + graceMs) {
+      return { date: candidate, eventUTC, isSuperSaturday };
+    }
+    candidate.setUTCDate(candidate.getUTCDate() + 1);
+  }
+  return { date: candidate, eventUTC: getSASTWeekdayEventUTC(candidate), isSuperSaturday: false };
+}
+
+/* ── Multi-timezone formatter ───────────────────────────── */
+function formatTimeInZone(utcDate, timeZone, hour12 = true) {
+  return utcDate.toLocaleString('en-US', {
+    timeZone,
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12
+  }).toLowerCase().replace(/\s+/g, ' ');
+}
+
+function formatDateInZone(utcDate, timeZone) {
+  return utcDate.toLocaleString('en-US', {
+    timeZone,
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+}
+
+function getMultiTimezoneTimes(eventUTC, isSuperSaturday) {
+  const sastTime = formatTimeInZone(eventUTC, 'Africa/Johannesburg');
+  const etTime = formatTimeInZone(eventUTC, 'America/New_York');
+  const aestTime = formatTimeInZone(eventUTC, 'Australia/Brisbane');
+
+  const sastDate = formatDateInZone(eventUTC, 'Africa/Johannesburg');
+  const etDate = formatDateInZone(eventUTC, 'America/New_York');
+  const aestDate = formatDateInZone(eventUTC, 'Australia/Brisbane');
+
+  // Check if dates differ across zones
+  const baseDate = eventUTC.toISOString().slice(0, 10);
+  const sastDateStr = new Date(eventUTC.toLocaleString('en-US', { timeZone: 'Africa/Johannesburg' })).toDateString();
+  const etDateStr = new Date(eventUTC.toLocaleString('en-US', { timeZone: 'America/New_York' })).toDateString();
+  const aestDateStr = new Date(eventUTC.toLocaleString('en-US', { timeZone: 'Australia/Brisbane' })).toDateString();
+
+  const sastDayDiff = sastDateStr !== etDateStr || sastDateStr !== aestDateStr;
+
+  return {
+    sast: { time: sastTime, date: sastDate, sameDay: true },
+    et: { time: etTime, date: etDate, sameDay: etDateStr === sastDateStr },
+    aest: { time: aestTime, date: aestDate, sameDay: aestDateStr === sastDateStr },
+    isSuperSaturday
+  };
+}
+
+/* ── Initialize Display ─────────────────────────────────── */
+(function initDisplay() {
+  const nextEvent = getNextEventDate();
+  const eventDate = nextEvent.date;
+  const isSat = nextEvent.isSuperSaturday;
+  const eventUTC = nextEvent.eventUTC;
+
+  const formatted = formatEventDate(eventDate);
+  document.getElementById('eventDate').textContent = formatted;
+
+  const successDateEl = document.getElementById('successDateFull');
+  if (successDateEl) successDateEl.textContent = formatted;
+
+  const tz = getMultiTimezoneTimes(eventUTC, isSat);
+
+  // Update timezone rows
+  document.getElementById('sastTime').textContent = `${tz.sast.time}`;
+  document.getElementById('etTime').textContent = `${tz.et.time}`;
+  document.getElementById('aestTime').textContent = `${tz.aest.time}`;
+
+  // Show/hide next-day indicators
+  const etNextDay = document.getElementById('etNextDay');
+  const aestNextDay = document.getElementById('aestNextDay');
+  if (etNextDay) etNextDay.textContent = !tz.et.sameDay ? 'next day' : '';
+  if (aestNextDay) aestNextDay.textContent = !tz.aest.sameDay ? 'next day' : '';
+
+  // Update hidden eventTimeText (used by success state)
+  const timeLabel = isSat ? 'SUPER SATURDAY —' : 'Event starts at';
+  const eventTimeText = document.getElementById('eventTimeText');
+  if (eventTimeText) eventTimeText.innerHTML = `${timeLabel} <strong>${tz.sast.time} SAST</strong> / ${tz.et.time} US Eastern / ${tz.aest.time} AEST`;
+
+  // Success state times
+  const successTimeEl = document.getElementById('successTimeText');
+  if (successTimeEl) {
+    successTimeEl.innerHTML = `${isSat ? 'SUPER SATURDAY — ' : ''}Event starts at <strong>${tz.sast.time} SAST</strong> / ${tz.et.time} US Eastern / ${tz.aest.time} AEST`;
+  }
+
+  // Super Saturday — update badge and title inside event card
+  const eventBadge = document.getElementById('eventBadge');
+  const eventTitle = document.getElementById('eventTitle');
+  if (isSat) {
+    if (eventBadge) {
+      eventBadge.textContent = '🔥 Super Saturday';
+      eventBadge.classList.add('ss');
+    }
+    if (eventTitle) eventTitle.textContent = 'SUPER SATURDAY LIVE Presentation with Bob Reina';
+    // Also populate legacy banner (hidden but keeps scripts/integrations intact)
+    const banner = document.getElementById('superSaturdayBanner');
+    if (banner) {
+      banner.innerHTML = `<div class="super-saturday"><div class="ss-title">🔥 Super Saturday</div></div>`;
+      banner.style.display = 'block';
+    }
+  } else {
+    if (eventBadge) {
+      eventBadge.textContent = 'LIVE BUSINESS OPPORTUNITY PRESENTATION';
+      eventBadge.classList.remove('ss');
+    }
+    if (eventTitle) eventTitle.textContent = 'Come see for yourself.';
+    const banner = document.getElementById('superSaturdayBanner');
+    if (banner) banner.style.display = 'none';
+  }
+})();
+
+/* ── Privacy tooltip ───────────────────────────────────── */
+(function initPrivacy() {
+  const wrap = document.getElementById('privacyWrap');
+  const trigger = document.getElementById('privacyTrigger');
+  if (!wrap || !trigger) return;
+  function show() { wrap.classList.add('active'); }
+  function hide() { wrap.classList.remove('active'); }
+  trigger.addEventListener('mouseenter', show);
+  trigger.addEventListener('mouseleave', hide);
+  trigger.addEventListener('click', function(e) {
+    e.preventDefault();
+    wrap.classList.toggle('active');
+  });
+  document.addEventListener('click', function(e) {
+    if (!wrap.contains(e.target)) hide();
+  });
+})();
+
+/* ── Form handler ───────────────────────────────────────── */
 document.getElementById('regForm').addEventListener('submit', async function(e) {
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
@@ -149,17 +432,33 @@ document.getElementById('regForm').addEventListener('submit', async function(e) 
     if (result.success) {
       document.getElementById('regForm').style.display = 'none';
       document.getElementById('introSection').style.display = 'none';
+      const userEmail = document.getElementById('email').value;
+
+      if (result.clickToken && result.eventDate) {
+        const joinBtn = document.getElementById('successJoinBtn');
+        if (joinBtn) {
+          joinBtn.href = `/join?t=${encodeURIComponent(result.clickToken)}&e=${encodeURIComponent(userEmail)}&d=${encodeURIComponent(result.eventDate)}`;
+        }
+      }
+
+      const storyLink = document.getElementById('storyLink');
+      if (storyLink && result.eventDate) {
+        storyLink.href = `/api/story?email=${encodeURIComponent(userEmail)}&event=${encodeURIComponent(result.eventDate)}`;
+        storyLink.target = '_blank';
+        storyLink.rel = 'noopener';
+      }
+
       document.getElementById('successSection').classList.add('show');
       window.scrollTo({top:0,behavior:'smooth'});
     } else {
       alert(result.error || 'Something went wrong. Please try again.');
       btn.disabled = false;
-      btn.textContent = 'YES, RESERVE MY PLACE 💙';
+      btn.textContent = 'YES, RESERVE MY PLACE';
     }
   } catch (err) {
     alert('Network error. Please try again.');
     btn.disabled = false;
-    btn.textContent = 'YES, RESERVE MY PLACE 💙';
+    btn.textContent = 'YES, RESERVE MY PLACE';
   }
 });
 </script>

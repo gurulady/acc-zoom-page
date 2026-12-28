@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102454">
+<title>Join ACC Zoom | ACC Private School NPC</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#f8f5eb;min-height:100vh;color:#172033;line-height:1.6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
+.card{background:#fff;border-radius:14px;padding:2rem;max-width:400px;width:100%;text-align:center;box-shadow:0 4px 24px rgba(16,36,84,.08)}
+.logo-small{height:40px;width:auto;border-radius:4px;background:#fff;padding:2px;margin-bottom:1rem}
+h1{font-size:1.3rem;font-weight:800;color:#102454;margin-bottom:.5rem}
+p{color:#4a5568;font-size:.9rem;line-height:1.55;margin-bottom:1.25rem}
+.event-info{background:#f0f4ff;border:1px solid #d0d8f0;border-radius:10px;padding:1rem;margin-bottom:1.25rem;font-size:.9rem}
+.event-info strong{color:#102454;display:block;margin-bottom:.25rem}
+.zoom-btn{display:inline-block;padding:1rem 2rem;background:#e8bd24;color:#102454;border-radius:10px;font-weight:700;font-size:1.05rem;text-decoration:none;margin:.5rem;box-shadow:0 4px 16px rgba(232,189,36,.3);transition:transform .15s;border:none;cursor:pointer;width:100%}
+.zoom-btn:hover{transform:translateY(-2px)}
+.zoom-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.error{color:#dc2626;font-size:.85rem;margin-top:.5rem}
+.help-note{text-align:center;color:#667085;font-size:.8rem;margin-top:1.5rem}
+.help-note a{color:#1f3f91;text-decoration:underline}
+@media(max-width:480px){.card{padding:1.5rem}h1{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<div class="card">
+<img src="/acc-logo.png" alt="ACC" class="logo-small">
+<h1>Join the ACC Zoom meeting</h1>
+<p>Click the button below to open Zoom. This confirms you're joining today's session.</p>
+<div class="event-info">
+<strong id="eventDisplay">ACC Family Fundraising</strong>
+<span id="dateDisplay">Loading...</span>
+</div>
+<button class="zoom-btn" id="joinBtn">Join the Zoom meeting →</button>
+<p class="error" id="errorMsg" style="display:none"></p>
+</div>
+<p class="help-note">Having trouble? <a href="mailto:collabswithmatildacole@gmail.com">Reply to your confirmation email</a> and we'll help you get in.</p>
+
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('t');
+  const email = params.get('e');
+  const event = params.get('d');
+
+  const btn = document.getElementById('joinBtn');
+  const errorEl = document.getElementById('errorMsg');
+  const dateEl = document.getElementById('dateDisplay');
+
+  if (!token || !email || !event) {
+    btn.disabled = true;
+    btn.textContent = 'Link unavailable';
+    errorEl.textContent = 'This link is missing required information. Please use the link from your confirmation email or calendar.';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  dateEl.textContent = event;
+
+  btn.addEventListener('click', async function() {
+    btn.disabled = true;
+    btn.textContent = 'Opening Zoom...';
+
+    try {
+      const res = await fetch('/api/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ token, email, event }),
+      });
+
+      const result = await res.json();
+
+      if (result.success && result.redirect) {
+        window.open(result.redirect, '_blank');
+        btn.textContent = 'Zoom opened ✓';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Join the Zoom meeting →';
+        errorEl.textContent = result.error || 'Could not open Zoom. Please try again.';
+        errorEl.style.display = 'block';
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Join the Zoom meeting →';
+      errorEl.textContent = 'Network error. Please try again.';
+      errorEl.style.display = 'block';
+    }
+  });
+})();
+</script>
+</body>
+</html>

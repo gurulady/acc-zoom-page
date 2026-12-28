@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102454">
+<title>Thank you | Book your ACC appointment</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#f8f5eb;min-height:100vh;color:#172033;line-height:1.6}
+header{background:#102454;color:#fff;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:.75rem;border-bottom:3px solid #e8bd24;box-shadow:0 2px 20px rgba(16,36,84,.15)}
+.logo-small{height:32px;width:auto;border-radius:4px;background:#fff;padding:2px}
+main{max-width:720px;margin:2rem auto;padding:0 1.25rem}
+.intro{text-align:center;margin-bottom:2rem}
+h1{font-size:1.75rem;font-weight:800;color:#102454;margin-bottom:.75rem;line-height:1.25}
+.lead{color:#1f3f91;font-size:1.1rem;font-weight:500;margin-bottom:.5rem}
+.subtitle{color:#4a5568;font-size:1rem;margin-bottom:2rem}
+.calendar-container{background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 4px 24px rgba(16,36,84,.08);margin-bottom:2rem}
+.calendar-header{text-align:center;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid #e5e7eb}
+.calendar-header h2{font-size:1.25rem;font-weight:700;color:#102454;margin-bottom:.5rem}
+.calendar-header p{color:#667085;font-size:.95rem}
+.embed-placeholder{background:#f0f4ff;border:2px dashed #d0d8f0;border-radius:10px;padding:3rem 2rem;text-align:center;margin:1rem 0}
+.embed-placeholder p{color:#1f3f91;font-size:.95rem;margin-bottom:.5rem}
+.embed-placeholder code{background:#e8e8e8;padding:.2rem .5rem;border-radius:4px;font-size:.85rem}
+.contact-note{background:#f0f4ff;border:1px solid #d0d8f0;border-radius:10px;padding:1.25rem;margin-top:2rem;font-size:.9rem;color:#1f3f91;line-height:1.6}
+.contact-note strong{display:block;margin-bottom:.35rem;color:#102454;font-size:1rem}
+.alt-action{text-align:center;margin-top:2rem;padding-top:2rem;border-top:1px solid #e5e7eb}
+.alt-action p{color:#667085;font-size:.9rem;margin-bottom:1rem}
+.alt-action a{color:#1f3f91;font-weight:600;text-decoration:none}
+.alt-action a:hover{text-decoration:underline}
+footer.page-footer{text-align:center;padding:1.5rem 1rem;font-size:.85rem;color:#667085;margin-top:2rem}
+.page-footer strong{color:#102454}
+@media(max-width:480px){h1{font-size:1.4rem}main{margin:1.25rem auto}.calendar-container{padding:1rem}}
+</style>
+</head>
+<body>
+<header>
+<img src="/acc-logo.png" alt="ACC" class="logo-small">
+<span>ACC Private School NPC</span>
+</header>
+
+<main>
+<div class="intro">
+<h1>Thank you for your interest!</h1>
+<p class="lead">I look forward to connecting with you personally.</p>
+<p class="subtitle">Please select a convenient time for our 15-minute conversation.</p>
+</div>
+
+<div class="calendar-container">
+<div class="calendar-header">
+<h2>📅 Select your appointment time</h2>
+<p>All times are shown in your local timezone</p>
+</div>
+
+<!-- GOOGLE CALENDAR APPOINTMENT SCHEDULE EMBED -->
+<!-- Replace the div below with your Google Calendar embed code -->
+<div id="calendarEmbed" class="embed-placeholder">
+<p><strong>Calendar booking widget will appear here</strong></p>
+<p>Please provide your Google Calendar Appointment Schedule embed code to activate this section.</p>
+<p style="margin-top:1rem;font-size:.85rem;color:#667085">The embed code will be inserted in this container.<br>Client name and email will be pre-filled where supported.</p>
+</div>
+<!-- END GOOGLE CALENDAR EMBED -->
+
+</div>
+
+<div class="contact-note">
+<strong>Need help?</strong>
+If you have any trouble booking or need to arrange a different time, simply reply to your confirmation email or WhatsApp Mrs Matilda Cole directly and we'll do our best to fit you in.
+</div>
+
+<div class="alt-action">
+<p>Prefer to book later? No problem — we'll send you a link via email too.</p>
+</div>
+
+<footer class="page-footer">
+<p><strong>Mrs Matilda Cole</strong><br>Founder Director<br>ACC Private School NPC</p>
+</footer>
+</main>
+
+<script>
+// Extract client info from URL for potential prefill
+const params = new URLSearchParams(window.location.search);
+const clientName = params.get('name') ? decodeURIComponent(params.get('name')) : '';
+const clientEmail = params.get('email') ? decodeURIComponent(params.get('email')) : '';
+
+// Log for debugging — these can be passed to Google Calendar embed when available
+console.log('Client name:', clientName);
+console.log('Client email:', clientEmail);
+
+// TODO: When Google Calendar embed code is provided, inject it here
+// and use clientName/clientEmail for prefill if supported
+</script>
+</body>
+</html>
