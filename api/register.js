@@ -211,15 +211,15 @@ module.exports = async function register(req, res) {
   // Event time strings
   let eventTimeLabel = SCHEDULE.weekday.label;
   let joinTimeLabel = SCHEDULE.weekday.joinLabel;
-  let zoomLinkUrl = 'https://us06web.zoom.us/j/8321161036';
-  let eventTitle = 'ACC Family Fundraising — LIVE Opportunity Presentation';
+  let zoomLinkUrl = 'https://brandsavagepresentation.com';
+  let eventTitle = 'Virtual Branding Agency — Live Business Overview';
 
   if (isSuperSaturday) {
     const ss = getSuperSaturdaySAST(eventDate);
     eventTimeLabel = ss.label;
     joinTimeLabel = ss.joinLabel;
-    zoomLinkUrl = 'https://BrandSavagePresentation.com';
-    eventTitle = 'ACC Family Fundraising — SUPER SATURDAY LIVE Presentation';
+    zoomLinkUrl = 'https://brandsavagepresentation.com';
+    eventTitle = 'Virtual Branding Agency — Super Saturday Live Overview';
   }
 
   // Config
@@ -227,7 +227,7 @@ module.exports = async function register(req, res) {
   const RESEND_KEY = process.env.RESEND_API_KEY;
   const GOOGLE_WEBHOOK = process.env.GOOGLE_WEBHOOK_URL;
   const ACC_ZOOM_TAG = process.env.ACC_ZOOM_TAG_ID || '6aeec0a5b573553fba905c99';
-  const FROM_EMAIL = 'ACC Private School <acc@accprivateschool.com>';
+  const FROM_EMAIL = 'Matilda Cole <hello@matildacole.com>';
   const REPLY_TO = 'collabswithmatildacole@gmail.com';
 
   let saved = false;
@@ -343,10 +343,10 @@ body{margin:0;padding:0;background:#f8f5eb;font-family:Georgia,serif;line-height
 </style></head>
 <body>
 <div class="container">
-<div class="header"><h1>You're registered for the ACC ${isSuperSaturday ? 'SUPER SATURDAY' : 'Live Presentation'}</h1></div>
+<div class="header"><h1>You're registered for the ${isSuperSaturday ? 'Super Saturday Live Overview' : 'Live Business Overview'}</h1></div>
 <div class="body">
 <p>Hi ${full_name},</p>
-<p>Thank you for registering for our ${isSuperSaturday ? 'SUPER SATURDAY LIVE' : 'LIVE Opportunity Presentation &amp; Training'}.</p>
+<p>Thank you for registering for our ${isSuperSaturday ? 'Super Saturday LIVE Business Overview' : 'Live Business Overview'}.</p>
 <div class="time-box">
 <strong>${eventDateFormatted}</strong>
 <div class="tz-row"><span class="tz-flag">🇿🇦</span><strong>${tz.sast.time}</strong> SAST</div>
@@ -354,12 +354,12 @@ body{margin:0;padding:0;background:#f8f5eb;font-family:Georgia,serif;line-height
 <div class="tz-row"><span class="tz-flag">🇦🇺</span><strong>${tz.aest.time}</strong> AEST${aestDayNote}</div>
 <div class="join">Please join 10 minutes early so you can introduce yourself before we begin</div>
 </div>
-<p>Click the button below to join the ${isSuperSaturday ? 'Super Saturday presentation' : 'Zoom meeting'}. We'll confirm you're on your way.</p>
-<div class="button-wrap"><a href="${joinUrl}" class="button">${isSuperSaturday ? 'Join Super Saturday →' : 'Join Zoom Now →'}</a></div>
-<p>We're excited to share how YOU Refer, WE Design, and YOU Get Paid in ONE SECOND.</p>
-<p>See you there!<br><strong>Mrs Matilda Cole</strong><br>Founder Director, ACC Private School NPC</p>
+<p>Click the button below to join the live presentation. We'll confirm you're on your way.</p>
+<div class="button-wrap"><a href="${joinUrl}" class="button">Join the Presentation →</a></div>
+<p>We're excited to share how the Virtual Branding Agency business model works and what it could mean for you.</p>
+<p>See you there!<br><strong>Matilda Cole</strong><br>Founder &amp; Educator</p>
 </div>
-<div class="footer"><p>© ACC Private School NPC · Bloemfontein, South Africa</p></div>
+<div class="footer"><p>© Matilda Cole · Empowering businesses. Supporting causes. Creating legacies.</p></div>
 </div>
 </body></html>`;
 
@@ -369,7 +369,7 @@ body{margin:0;padding:0;background:#f8f5eb;font-family:Georgia,serif;line-height
           body: JSON.stringify({
             from: FROM_EMAIL,
             to: [email],
-            subject: `You're registered! ACC ${isSuperSaturday ? 'Super Saturday' : 'Live Presentation'} — ${eventDateFormatted}`,
+            subject: `You're registered! ${isSuperSaturday ? 'Super Saturday' : 'Live Business Overview'} — ${eventDateFormatted}`,
             html: confirmHtml,
             reply_to: REPLY_TO,
           }),
@@ -395,8 +395,8 @@ body{margin:0;padding:0;background:#f8f5eb;font-family:Georgia,serif;line-height
         const emailBody = new URLSearchParams();
         emailBody.append('from', 'ACC Zoom <noreply@m.wereply.com>');
         emailBody.append('to', 'collabswithmatildacole@gmail.com');
-        emailBody.append('subject', 'New ACC Zoom Registration (fallback)');
-        emailBody.append('text', `New ACC Zoom registration:\n\nName: ${full_name}\nEmail: ${email}\nMobile: ${mobile || 'Not provided'}\nTime: ${now}\n\nEvent: ${eventDateFormatted}\nSAST: ${tz.sast.time}\nUS Eastern: ${tz.et.time}${!tz.et.sameDay ? ' (next day)' : ''}\nAEST: ${tz.aest.time}${!tz.aest.sameDay ? ' (next day)' : ''}${isSuperSaturday ? ' (SUPER SATURDAY)' : ''}`);
+        emailBody.append('subject', 'New Zoom Registration (fallback)');
+        emailBody.append('text', `New Zoom registration:\n\nName: ${full_name}\nEmail: ${email}\nMobile: ${mobile || 'Not provided'}\nTime: ${now}\n\nEvent: ${eventDateFormatted}\nSAST: ${tz.sast.time}\nUS Eastern: ${tz.et.time}${!tz.et.sameDay ? ' (next day)' : ''}\nAEST: ${tz.aest.time}${!tz.aest.sameDay ? ' (next day)' : ''}${isSuperSaturday ? ' (SUPER SATURDAY)' : ''}`);
 
         await fetch('https://api.mailgun.net/v3/m.wereply.com/messages', {
           method: 'POST',

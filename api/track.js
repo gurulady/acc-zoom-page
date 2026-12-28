@@ -97,9 +97,7 @@ module.exports = async function track(req, res) {
 
   // Determine redirect based on event date
   const isSat = isSuperSaturday(event);
-  const redirect = isSat
-    ? 'https://BrandSavagePresentation.com'
-    : 'https://us06web.zoom.us/j/8321161036';
+  const redirect = 'https://brandsavagepresentation.com';
 
   return res.status(200).json({
     success: true,

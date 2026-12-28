@@ -51,7 +51,7 @@ module.exports = async function followup(req, res) {
   const API_KEY = process.env.GCC_API_KEY;
   const RESEND_KEY = process.env.RESEND_API_KEY;
   const ACC_FOLLOWUP_TAG = process.env.ACC_FOLLOWUP_TAG_ID || '';
-  const FROM_EMAIL = 'ACC Private School <acc@accprivateschool.com>';
+  const FROM_EMAIL = 'Matilda Cole <hello@matildacole.com>';
   const REPLY_TO = 'collabswithmatildacole@gmail.com';
   const BOOKING_URL = 'https://zoom.accprivateschool.com/book.html';
 
@@ -145,16 +145,16 @@ body{margin:0;padding:0;background:#f8f5eb;font-family:Georgia,serif;line-height
 </style></head>
 <body>
 <div class="container">
-<div class="header"><h1>Did you manage to join us on Zoom? 💙</h1></div>
+<div class="header"><h1>Did you manage to join us? 💙</h1></div>
 <div class="body">
 <p>Hi ${firstName},</p>
-<p>Thank you for registering for our ACC Family Fundraising overview. Did you manage to join us?</p>
+<p>Thank you for registering for our Live Business Overview. Did you manage to join us?</p>
 <p>If you joined and have a question, I'd be happy to talk it through. If you had trouble getting in or missed the presentation, just reply and I'll help you catch up.</p>
 <div class="button-wrap"><a href="${BOOKING_URL}" class="button">Book a quick 10-minute call</a></div>
 <p>You're also welcome to reply with your question or a time that suits you.</p>
-<p>Warm regards,<br><strong>Mrs Matilda Cole</strong><br>Founder Director, ACC Private School NPC</p>
+<p>Warm regards,<br><strong>Matilda Cole</strong><br>Founder &amp; Educator</p>
 </div>
-<div class="footer"><p>© ACC Private School NPC · Bloemfontein, South Africa</p></div>
+<div class="footer"><p>© Matilda Cole · Empowering businesses. Supporting causes. Creating legacies.</p></div>
 </div>
 </body></html>`;
 

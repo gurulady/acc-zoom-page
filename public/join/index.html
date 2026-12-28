@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102454">
-<title>Join ACC Zoom | ACC Private School NPC</title>
+<title>Join Live Presentation | Virtual Branding Agency</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;background:#f8f5eb;min-height:100vh;color:#172033;line-height:1.6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
@@ -26,13 +26,13 @@ p{color:#4a5568;font-size:.9rem;line-height:1.55;margin-bottom:1.25rem}
 <body>
 <div class="card">
 <img src="/acc-logo.png" alt="ACC" class="logo-small">
-<h1>Join the ACC Zoom meeting</h1>
-<p>Click the button below to open Zoom. This confirms you're joining today's session.</p>
+<h1>Join the Live Presentation</h1>
+<p>Click the button below to open the presentation. This confirms you're joining today's session.</p>
 <div class="event-info">
-<strong id="eventDisplay">ACC Family Fundraising</strong>
+<strong id="eventDisplay">Virtual Branding Agency — Live Business Overview</strong>
 <span id="dateDisplay">Loading...</span>
 </div>
-<button class="zoom-btn" id="joinBtn">Join the Zoom meeting →</button>
+<button class="zoom-btn" id="joinBtn">Join the Presentation →</button>
 <p class="error" id="errorMsg" style="display:none"></p>
 </div>
 <p class="help-note">Having trouble? <a href="mailto:collabswithmatildacole@gmail.com">Reply to your confirmation email</a> and we'll help you get in.</p>
@@ -60,7 +60,7 @@ p{color:#4a5568;font-size:.9rem;line-height:1.55;margin-bottom:1.25rem}
 
   btn.addEventListener('click', async function() {
     btn.disabled = true;
-    btn.textContent = 'Opening Zoom...';
+    btn.textContent = 'Opening Presentation...';
 
     try {
       const res = await fetch('/api/track', {
@@ -73,16 +73,16 @@ p{color:#4a5568;font-size:.9rem;line-height:1.55;margin-bottom:1.25rem}
 
       if (result.success && result.redirect) {
         window.open(result.redirect, '_blank');
-        btn.textContent = 'Zoom opened ✓';
+        btn.textContent = 'Presentation opened ✓';
       } else {
         btn.disabled = false;
-        btn.textContent = 'Join the Zoom meeting →';
-        errorEl.textContent = result.error || 'Could not open Zoom. Please try again.';
+        btn.textContent = 'Join the Presentation →';
+        errorEl.textContent = result.error || 'Could not open the presentation. Please try again.';
         errorEl.style.display = 'block';
       }
     } catch (err) {
       btn.disabled = false;
-      btn.textContent = 'Join the Zoom meeting →';
+      btn.textContent = 'Join the Presentation →';
       errorEl.textContent = 'Network error. Please try again.';
       errorEl.style.display = 'block';
     }

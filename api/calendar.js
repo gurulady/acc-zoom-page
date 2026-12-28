@@ -122,15 +122,15 @@ module.exports = async function calendar(req, res) {
   const startIso = `${sy}-${sm}-${sd}T${pad(startUTC.getUTCHours() + 2)}:${smin}:00+02:00`;
   const endIso = `${ey}-${em}-${ed}T${pad(endUTC.getUTCHours() + 2)}:${emin}:00+02:00`;
 
-  const zoomLink = isSuperSaturday ? 'https://BrandSavagePresentation.com' : 'https://us06web.zoom.us/j/8321161036';
+  const zoomLink = 'https://brandsavagepresentation.com';
   const eventTitle = isSuperSaturday
-    ? 'ACC Family Fundraising — SUPER SATURDAY LIVE Presentation'
-    : 'ACC Family Fundraising — LIVE Opportunity Presentation';
+    ? 'Virtual Branding Agency — Super Saturday Live Overview'
+    : 'Virtual Branding Agency — Live Business Overview';
 
   const event = {
     title: eventTitle,
-    description: `Join Mrs Matilda Cole for the ACC Family Fundraising ${isSuperSaturday ? 'SUPER SATURDAY LIVE' : 'LIVE Opportunity'} Presentation. Discover how YOU Refer, WE Design, and YOU Get Paid in ONE SECOND.\n\n${isSuperSaturday ? 'Super Saturday' : 'Zoom'}: ${zoomLink}`,
-    location: isSuperSaturday ? 'Online (BrandSavagePresentation.com)' : 'Zoom (online)',
+    description: `Join Matilda Cole for the ${isSuperSaturday ? 'Super Saturday LIVE' : 'Live Business'} Overview. Discover how the Virtual Branding Agency business model works, what it costs to get started and how commissions are earned.\n\nJoin online: ${zoomLink}`,
+    location: 'Online (brandsavagepresentation.com)',
     start,
     end,
     startIso,
@@ -182,7 +182,7 @@ module.exports = async function calendar(req, res) {
   // Apple / Generic .ics (default)
   const icsContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//ACC Private School NPC//Zoom Presentation//EN
+PRODID:-//Matilda Cole//Live Business Overview//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
@@ -191,12 +191,12 @@ DTEND;TZID=${event.tz}:${event.end}
 SUMMARY:${event.title}
 DESCRIPTION:${event.description.replace(/\n/g, '\\n')}
 LOCATION:${event.location}
-UID:acc-zoom-${sy}${sm}${sd}@accprivateschool.com
+UID:live-overview-${sy}${sm}${sd}@matildacole.com
 DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z
 END:VEVENT
 END:VCALENDAR`;
 
   res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="acc-zoom-presentation.ics"');
+  res.setHeader('Content-Disposition', 'attachment; filename="vba-live-overview.ics"');
   return res.end(icsContent);
 };

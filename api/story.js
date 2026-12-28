@@ -52,7 +52,7 @@ module.exports = async function story(req, res) {
     }
   }
 
-  // Always redirect to the story
-  res.setHeader('Location', 'https://acc-family-fundraising.vercel.app#story');
+  // Always redirect to the business page
+  res.setHeader('Location', 'https://business.matildacole.com/');
   return res.status(302).end();
 };
