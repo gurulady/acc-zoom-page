@@ -1,5 +1,5 @@
 // ── ACC Business Enquiry Handler ───────────────────────────
-// Saves business enquiries to Google Sheet, GCC, and emails Matilda.
+// Supports both legacy enquiry form and B-FLOW lead capture.
 // ───────────────────────────────────────────────────────────
 
 module.exports = async function business(req, res) {
@@ -14,15 +14,49 @@ module.exports = async function business(req, res) {
     return res.status(405).json({ error: 'Please use the enquiry form.' });
   }
 
-  const { firstName, lastName, businessName, email, phone, interest, notes, updates } = req.body || {};
+  const body = req.body || {};
 
-  // Validation
-  if (!firstName || !lastName || !businessName || !email || !interest) {
-    return res.status(400).json({ success: false, error: 'Please fill in all required fields.' });
+  // ══ B-FLOW field mapping ══
+  // B-FLOW sends: firstName, surname, email, businessName, mobile, consent
+  // Legacy sends: firstName, lastName, businessName, email, phone, interest, notes, updates
+  const firstName = (body.firstName || '').trim();
+  const lastName = (body.lastName || body.surname || '').trim();
+  const email = (body.email || '').trim().toLowerCase();
+  const businessName = (body.businessName || '').trim();
+  const phone = (body.phone || body.mobile || '').trim();
+  const interest = (body.interest || 'design').trim();
+  const notes = (body.notes || '').trim();
+  const updates = !!body.updates;
+  const consent = !!body.consent;
+
+  // ══ Validation ══
+  const errors = {};
+
+  if (!firstName) {
+    errors.firstName = 'Please enter your first name.';
+  } else if (firstName.length > 120 || /[\u0000-\u001f]/.test(firstName)) {
+    errors.firstName = 'First name appears invalid.';
   }
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    return res.status(400).json({ success: false, error: 'Please enter a valid email address.' });
+
+  if (!lastName) {
+    errors.lastName = 'Please enter your surname.';
+  } else if (lastName.length > 120 || /[\u0000-\u001f]/.test(lastName)) {
+    errors.lastName = 'Surname appears invalid.';
+  }
+
+  if (!email) {
+    errors.email = 'Please enter your email address.';
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.email = 'Please enter a valid email address.';
+  }
+
+  // Optional mobile validation — only if provided
+  if (phone && !phone.replace(/\D/g, '').match(/^\d{7,16}$/)) {
+    errors.phone = 'Please enter a valid mobile number with country code (e.g. +27 82 123 4567).';
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return res.status(400).json({ success: false, errors });
   }
 
   const now = new Date().toISOString();
@@ -34,6 +68,7 @@ module.exports = async function business(req, res) {
 
   const full_name = `${firstName} ${lastName}`;
   const interestLabel = { design: 'Design', referrals: 'Referrals', both: 'Both' }[interest] || interest;
+  const displayBusiness = businessName || 'Not provided';
 
   let saved = false;
   let emailSent = false;
@@ -46,14 +81,16 @@ module.exports = async function business(req, res) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           full_name,
-          business_name: businessName,
+          business_name: displayBusiness,
           email,
           phone: phone || 'Not provided',
           interest: interestLabel,
           notes: notes || 'None',
           updates: updates ? 'Yes' : 'No',
+          consent: consent ? 'Yes' : 'No',
           type: 'business-enquiry',
-          source: 'acc-business-campaign',
+          source: body.source || 'acc-business-campaign',
+          campaign: body.campaign || 'business-fundraising',
           submitted_at: now,
         }),
         signal: AbortSignal.timeout(10000)
@@ -69,15 +106,16 @@ module.exports = async function business(req, res) {
   if (API_KEY) {
     try {
       const meta = [
-        { key: 'acc_campaign', value: 'business-fundraising' },
-        { key: 'acc_source', value: 'business-enquiry-page' },
+        { key: 'acc_campaign', value: body.campaign || 'business-fundraising' },
+        { key: 'acc_source', value: body.source || 'business-enquiry-page' },
         { key: 'acc_business_enquiry', value: interest },
-        { key: 'acc_business_name', value: businessName },
+        { key: 'acc_business_name', value: displayBusiness },
         { key: 'acc_enquired_at', value: now },
       ];
       if (phone) meta.push({ key: 'mobile', value: phone });
       if (notes) meta.push({ key: 'notes', value: notes });
       if (updates) meta.push({ key: 'acc_marketing_consent', value: 'yes' });
+      if (consent) meta.push({ key: 'delivery_consent', value: 'yes' });
 
       await fetch('https://api.globalcontrol.io/api/ai/contacts', {
         method: 'POST',
@@ -120,15 +158,15 @@ body{margin:0;padding:0;background:#f8f5eb;font-family:Georgia,serif;line-height
   <div class="header"><h1>💼 New ACC Business Enquiry</h1></div>
   <div class="content">
     <div class="field"><div class="field-label">Name</div><div class="field-value">${full_name}</div></div>
-    <div class="field"><div class="field-label">Business</div><div class="field-value">${businessName}</div></div>
+    <div class="field"><div class="field-label">Business</div><div class="field-value">${displayBusiness}</div></div>
     <div class="field"><div class="field-label">Email</div><div class="field-value">${email}</div></div>
     <div class="field"><div class="field-label">Phone</div><div class="field-value">${phone || 'Not provided'}</div></div>
     <div class="field"><div class="field-label">Interest</div><div class="field-value">${interestLabel}</div></div>
     <div class="field"><div class="field-label">Notes</div><div class="field-value">${notes || 'None'}</div></div>
-    <div class="field"><div class="field-label">Updates consent</div><div class="field-value">${updates ? 'Yes' : 'No'}</div></div>
+    <div class="field"><div class="field-label">Consent</div><div class="field-value">${consent ? 'Yes' : 'No'}</div></div>
     <div class="field"><div class="field-label">Submitted</div><div class="field-value">${now}</div></div>
   </div>
-  <div class="footer">ACC Business Fundraising Campaign · Virtual Branding Agency</div>
+  <div class="footer">ACC Business Fundraising Campaign · Businesses with Heart</div>
 </div>
 </body></html>`;
 
@@ -139,7 +177,7 @@ body{margin:0;padding:0;background:#f8f5eb;font-family:Georgia,serif;line-height
           from: FROM_EMAIL,
           to: REPLY_TO,
           reply_to: email,
-          subject: `💼 New ACC Business Enquiry — ${businessName} (${interestLabel})`,
+          subject: `💼 New ACC Business Enquiry — ${displayBusiness} (${interestLabel})`,
           html: notifyHtml,
         }),
         signal: AbortSignal.timeout(15000)
