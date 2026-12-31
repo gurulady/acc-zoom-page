@@ -11,7 +11,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- ═══ TRACKING PIXELS — Insert IDs before launch ═══ -->
-<!-- Meta (Facebook) Pixel — Replace YOUR_FB_PIXEL_ID -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -27,9 +26,7 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=YOUR_FB_PIXEL_ID&ev=PageView&noscript=1"
 /></noscript>
-<!-- End Meta Pixel -->
 
-<!-- LinkedIn Insight Tag — Replace YOUR_LINKEDIN_PARTNER_ID -->
 <script type="text/javascript">
 _linkedin_partner_id = "YOUR_LINKEDIN_PARTNER_ID";
 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
@@ -48,7 +45,6 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
 <img height="1" width="1" style="display:none;" alt=""
 src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" />
 </noscript>
-<!-- End LinkedIn Insight Tag -->
 
 <style>
   :root {
@@ -119,23 +115,8 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
     letter-spacing: 1.5px;
     text-transform: uppercase;
   }
-  .header-nav a {
-    color: var(--gold);
-    text-decoration: none;
-    font-size: 0.8rem;
-    font-weight: 500;
-    padding: 0.5rem 1.25rem;
-    border: 1px solid rgba(201,162,39,0.2);
-    border-radius: 50px;
-    transition: all 0.4s ease;
-    letter-spacing: 0.5px;
-  }
-  .header-nav a:hover {
-    background: rgba(201,162,39,0.08);
-    border-color: rgba(201,162,39,0.4);
-  }
 
-  /* ═══ Hero ═══ */
+  /* ═══ Hero / ATTRACT ═══ */
   .hero {
     position: relative;
     min-height: 100vh;
@@ -225,9 +206,30 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
     justify-content: center;
     gap: 1rem;
   }
-  .btn-primary, .btn-secondary {
+  .btn-gold {
     display: inline-block;
-    padding: 1rem 2.25rem;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: var(--midnight);
+    box-shadow: 0 4px 24px rgba(201,162,39,0.2);
+    border: none;
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,162,39,0.3);
+  }
+  .btn-outline {
+    display: inline-block;
+    padding: 1rem 2.5rem;
     border-radius: 50px;
     font-size: 0.9rem;
     font-weight: 500;
@@ -237,22 +239,11 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
     text-decoration: none;
     transition: all 0.4s ease;
     letter-spacing: 0.5px;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
-    color: var(--midnight);
-    box-shadow: 0 4px 24px rgba(201,162,39,0.2);
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px rgba(201,162,39,0.3);
-  }
-  .btn-secondary {
     background: transparent;
     color: var(--champagne);
     border: 1px solid rgba(245,230,184,0.25);
   }
-  .btn-secondary:hover {
+  .btn-outline:hover {
     background: rgba(245,230,184,0.05);
     border-color: rgba(245,230,184,0.4);
     transform: translateY(-2px);
@@ -324,7 +315,7 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
     transition: all 0.5s ease;
     display: flex;
     flex-direction: column;
-    min-height: 420px;
+    min-height: 380px;
     overflow: hidden;
   }
   .pathway::before {
@@ -386,127 +377,6 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
   }
   .pathway-gold p { color: var(--navy-muted); }
   .pathway-rose p { color: rgba(245,230,184,0.72); }
-  .pathway-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    padding: 0.875rem 1.75rem;
-    border-radius: 50px;
-    text-decoration: none;
-    transition: all 0.4s ease;
-    border: none;
-    cursor: pointer;
-    font-family: 'Inter', sans-serif;
-  }
-  .pathway-gold .pathway-cta {
-    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
-    color: var(--midnight);
-    box-shadow: 0 4px 20px rgba(201,162,39,0.2);
-  }
-  .pathway-gold .pathway-cta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(201,162,39,0.3);
-  }
-  .pathway-rose .pathway-cta {
-    background: transparent;
-    color: var(--rose-soft);
-    border: 1px solid rgba(196,119,134,0.4);
-  }
-  .pathway-rose .pathway-cta:hover {
-    background: rgba(196,119,134,0.1);
-    transform: translateY(-2px);
-  }
-
-  /* ═══ How It Works ═══ */
-  .how-section {
-    background: var(--ivory);
-    padding: 6rem 2rem;
-    position: relative;
-  }
-  .how-section::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(201,162,39,0.2), transparent);
-  }
-  .how-inner {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .how-section h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    font-weight: 600;
-    color: var(--navy-text);
-    margin-bottom: 0.75rem;
-  }
-  .how-section h2 em {
-    color: var(--gold);
-    font-style: italic;
-    font-weight: 400;
-  }
-  .how-section > .how-inner > p {
-    font-size: 1.05rem;
-    color: var(--navy-muted);
-    margin-bottom: 3.5rem;
-    font-weight: 300;
-  }
-  .steps {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    flex-wrap: wrap;
-  }
-  .step {
-    text-align: center;
-    max-width: 220px;
-    position: relative;
-  }
-  .step:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 26px;
-    right: -2rem;
-    width: 2rem;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(201,162,39,0.3), transparent);
-    display: none;
-  }
-  @media(min-width: 769px) {
-    .step:not(:last-child)::after { display: block; }
-  }
-  .step-number {
-    width: 52px; height: 52px;
-    border-radius: 50%;
-    background: var(--midnight);
-    color: var(--gold);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1.25rem;
-    border: 1px solid rgba(201,162,39,0.2);
-  }
-  .step h4 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--navy-text);
-    margin-bottom: 0.5rem;
-  }
-  .step p {
-    font-size: 0.9rem;
-    color: var(--navy-muted);
-    line-height: 1.65;
-    font-weight: 300;
-  }
 
   /* ═══ Meet Matilda ═══ */
   .founder-section {
@@ -627,284 +497,6 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
     line-height: 1.4;
   }
 
-  /* ═══ Purchase Section ═══ */
-  .purchase-section {
-    position: relative;
-    padding: 5rem 2rem;
-    background: linear-gradient(180deg, var(--midnight) 0%, var(--midnight-light) 50%, var(--midnight) 100%);
-    text-align: center;
-  }
-  .purchase-section::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(201,162,39,0.1), transparent);
-  }
-  .purchase-inner {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-  .purchase-section h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    font-weight: 600;
-    color: var(--champagne);
-    margin-bottom: 0.5rem;
-  }
-  .purchase-section .subtitle {
-    font-size: 1rem;
-    color: rgba(245,230,184,0.6);
-    margin-bottom: 2.5rem;
-    font-weight: 300;
-  }
-  .purchase-card {
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(201,162,39,0.12);
-    border-radius: 24px;
-    padding: 2.5rem 2rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .purchase-card::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle at 50% 0%, rgba(201,162,39,0.03) 0%, transparent 50%);
-    pointer-events: none;
-  }
-  .purchase-card h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--gold);
-    margin-bottom: 0.75rem;
-    position: relative;
-  }
-  .purchase-card p {
-    font-size: 0.95rem;
-    color: rgba(245,230,184,0.7);
-    line-height: 1.8;
-    margin-bottom: 1.5rem;
-    font-weight: 300;
-    position: relative;
-  }
-  .sponsor-badge {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    background: rgba(201,162,39,0.06);
-    border: 1px solid rgba(201,162,39,0.15);
-    border-radius: 50px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--gold-dim);
-    margin-bottom: 1.5rem;
-    letter-spacing: 0.5px;
-    position: relative;
-  }
-  .btn-purchase {
-    display: inline-block;
-    width: 100%;
-    max-width: 320px;
-    padding: 1rem 2rem;
-    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
-    color: var(--midnight);
-    border: none;
-    border-radius: 50px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    font-family: 'Inter', sans-serif;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-    transition: all 0.4s ease;
-    margin-bottom: 1rem;
-    position: relative;
-    letter-spacing: 0.5px;
-  }
-  .btn-purchase:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(201,162,39,0.3);
-  }
-  .purchase-note {
-    font-size: 0.8rem;
-    color: rgba(245,230,184,0.4);
-    line-height: 1.6;
-    position: relative;
-  }
-  .purchase-note a {
-    color: var(--gold-dim);
-    text-decoration: none;
-  }
-  .purchase-note a:hover {
-    text-decoration: underline;
-  }
-
-  /* ═══ Enquiry Form ═══ */
-  .enquiry-section {
-    position: relative;
-    padding: 5rem 2rem;
-    background: linear-gradient(180deg, var(--midnight) 0%, var(--midnight-soft) 100%);
-  }
-  .enquiry-section::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(201,162,39,0.1), transparent);
-  }
-  .enquiry-inner {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-  .enquiry-section h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    font-weight: 600;
-    color: var(--champagne);
-    text-align: center;
-    margin-bottom: 0.5rem;
-  }
-  .enquiry-section .subtitle {
-    text-align: center;
-    font-size: 1rem;
-    color: rgba(245,230,184,0.55);
-    margin-bottom: 2.5rem;
-    font-weight: 300;
-  }
-  .form-card {
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(201,162,39,0.1);
-    border-radius: 24px;
-    padding: 2.5rem 2rem;
-  }
-  .form-row {
-    display: grid;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-  @media(min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
-  .form-group { margin-bottom: 1.25rem; }
-  .form-group label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: rgba(245,230,184,0.7);
-    margin-bottom: 0.5rem;
-    letter-spacing: 0.5px;
-  }
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    width: 100%;
-    padding: 0.9rem 1.1rem;
-    background: rgba(255,255,255,0.04);
-    border: 1.5px solid rgba(201,162,39,0.15);
-    border-radius: 14px;
-    font-size: 1rem;
-    color: var(--champagne);
-    font-family: 'Inter', sans-serif;
-    transition: all 0.3s ease;
-    font-weight: 300;
-  }
-  .form-group input::placeholder,
-  .form-group select::placeholder,
-  .form-group textarea::placeholder {
-    color: rgba(245,230,184,0.3);
-    font-weight: 300;
-  }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
-    outline: none;
-    border-color: var(--gold);
-    background: rgba(255,255,255,0.06);
-    box-shadow: 0 0 0 4px rgba(201,162,39,0.08);
-  }
-  .form-group select option {
-    background: var(--midnight-light);
-    color: var(--champagne);
-  }
-  .checkbox-group {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-  }
-  .checkbox-group input[type="checkbox"] {
-    width: 18px; height: 18px;
-    margin-top: 3px;
-    flex-shrink: 0;
-    accent-color: var(--gold);
-    cursor: pointer;
-  }
-  .checkbox-group label {
-    font-size: 0.85rem;
-    color: rgba(245,230,184,0.65);
-    font-weight: 300;
-    line-height: 1.5;
-    cursor: pointer;
-  }
-  button[type="submit"] {
-    width: 100%;
-    padding: 1rem 1.5rem;
-    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
-    color: var(--midnight);
-    border: none;
-    border-radius: 50px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    font-family: 'Inter', sans-serif;
-    cursor: pointer;
-    transition: all 0.4s ease;
-    letter-spacing: 0.5px;
-  }
-  button[type="submit"]:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(201,162,39,0.3);
-  }
-  button[type="submit"]:disabled {
-    background: #3a3a4a;
-    color: rgba(255,255,255,0.4);
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-  }
-  .form-note {
-    font-size: 0.8rem;
-    color: rgba(245,230,184,0.4);
-    margin-top: 1.25rem;
-    text-align: center;
-    line-height: 1.6;
-    font-weight: 300;
-  }
-  .success-state {
-    display: none;
-    text-align: center;
-    padding: 3rem 1rem;
-  }
-  .success-state.show { display: block; }
-  .success-state h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
-    font-weight: 600;
-    color: var(--champagne);
-    margin-bottom: 1rem;
-  }
-  .success-state p {
-    font-size: 1.05rem;
-    color: rgba(245,230,184,0.75);
-    margin-bottom: 1.5rem;
-    font-weight: 300;
-  }
-  .success-state .btn-gold {
-    max-width: 280px;
-    margin: 0 auto;
-  }
-
   /* ═══ Statement Banner ═══ */
   .statement-banner {
     position: relative;
@@ -943,7 +535,6 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
   }
   .statement-banner p {
     font-size: 1.05rem;
-    font-weight: 400;
     color: var(--navy-muted);
     max-width: 480px;
     margin: 0 auto;
@@ -1002,6 +593,220 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
     color: var(--gold);
   }
 
+  /* ═══ MODAL SYSTEM ═══ */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .modal-overlay.active {
+    display: flex;
+    opacity: 1;
+  }
+  .modal {
+    background: linear-gradient(180deg, var(--midnight-light) 0%, var(--midnight-soft) 100%);
+    border: 1px solid rgba(201,162,39,0.15);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 2.5rem 2rem;
+    transform: translateY(20px);
+    transition: transform 0.4s ease;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  }
+  .modal-overlay.active .modal {
+    transform: translateY(0);
+  }
+  .modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,162,39,0.15);
+    color: var(--champagne);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .modal-close:hover {
+    background: rgba(201,162,39,0.1);
+    border-color: var(--gold);
+  }
+  .modal h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--champagne);
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  .modal-subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(245,230,184,0.6);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .modal .form-group {
+    margin-bottom: 1.25rem;
+  }
+  .modal .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(245,230,184,0.7);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+  }
+  .modal .form-group input {
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(201,162,39,0.15);
+    border-radius: 14px;
+    font-size: 1rem;
+    color: var(--champagne);
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    font-weight: 300;
+  }
+  .modal .form-group input::placeholder {
+    color: rgba(245,230,184,0.3);
+  }
+  .modal .form-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 0 0 4px rgba(201,162,39,0.08);
+  }
+  .modal .checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .modal .checkbox-group input[type="checkbox"] {
+    width: 18px; height: 18px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+  .modal .checkbox-group label {
+    font-size: 0.85rem;
+    color: rgba(245,230,184,0.65);
+    font-weight: 300;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .modal .privacy-note {
+    font-size: 0.78rem;
+    color: rgba(245,230,184,0.45);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .modal .privacy-note a {
+    color: var(--gold-dim);
+    text-decoration: none;
+  }
+  .modal .privacy-note a:hover {
+    text-decoration: underline;
+  }
+  .modal-submit {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    color: var(--midnight);
+    border: none;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    letter-spacing: 0.5px;
+  }
+  .modal-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,162,39,0.3);
+  }
+  .modal-submit:disabled {
+    background: #3a3a4a;
+    color: rgba(255,255,255,0.4);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .modal-success {
+    display: none;
+    text-align: center;
+    padding: 1rem 0;
+  }
+  .modal-success.show { display: block; }
+  .modal-success h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--champagne);
+    margin-bottom: 0.75rem;
+  }
+  .modal-success p {
+    font-size: 1rem;
+    color: rgba(245,230,184,0.75);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* Video Modal */
+  .video-modal .modal {
+    max-width: 900px;
+    padding: 1.5rem;
+  }
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+  }
+  .video-wrap video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .video-cta {
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+  .video-cta p {
+    font-size: 0.9rem;
+    color: rgba(245,230,184,0.7);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
   /* ═══ Responsive ═══ */
   @media (max-width: 900px) {
     .founder-inner {
@@ -1022,23 +827,20 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
     }
     .pathways { grid-template-columns: 1fr; }
     .pathway { min-height: auto; }
+    .video-modal .modal { max-width: 95vw; }
   }
-  @media (max-width: 640px) {
-    .hero { padding: 7rem 1.5rem 4rem; }
+  @media (max-width: 640px) {    .hero { padding: 7rem 1.5rem 4rem; }
     .hero-ctas { flex-direction: column; align-items: center; }
-    .hero-ctas .btn-primary, .hero-ctas .btn-secondary {
+    .hero-ctas .btn-gold, .hero-ctas .btn-outline {
       width: 100%;
       max-width: 300px;
     }
-    .pathways-section, .how-section, .founder-section, .purchase-section, .enquiry-section {
+    .pathways-section, .founder-section, .statement-banner {
       padding: 4rem 1.5rem;
     }
     .pathway { padding: 2rem 1.5rem; }
-    .form-card, .purchase-card { padding: 1.75rem 1.5rem; }
+    .modal { padding: 2rem 1.5rem; }
     .site-header { padding: 1rem 1.25rem; }
-    .header-nav a { padding: 0.4rem 1rem; font-size: 0.75rem; }
-    .steps { gap: 2rem; }
-    .step:not(:last-child)::after { display: none; }
     .scroll-hint { display: none; }
   }
 </style>
@@ -1052,13 +854,10 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
       <img src="/images/acc-logo.jpg" alt="ACC" onerror="this.style.display='none'">
       <span>ACC Private School NPC</span>
     </div>
-    <nav class="header-nav">
-      <a href="https://fundraise.accprivateschool.com/gift">Give From the Heart</a>
-    </nav>
   </div>
 </header>
 
-<!-- Hero -->
+<!-- ═══ ATTRACT: Hero ═══ -->
 <section class="hero">
   <div class="hero-glow"></div>
   <div class="hero-content">
@@ -1069,12 +868,8 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
     <p class="hero-body">
       Through <strong>Branding with Purpose</strong>, your business can access professional, human-created graphic design services while helping ACC Private School build a sustainable financial foundation.
     </p>
-    <p class="hero-body">
-      When a qualifying design credit package is purchased, ACC receives an instant payment — addressing immediate operational needs while building long-term sustainability.
-    </p>
     <div class="hero-ctas">
-      <a href="#enquirySection" class="btn-primary">Request Information</a>
-      <a href="#purchaseSection" class="btn-secondary">Buy Design Credits</a>
+      <button class="btn-gold" onclick="openCaptureModal()">Come See for Yourself</button>
     </div>
   </div>
   <div class="scroll-hint">
@@ -1083,7 +878,7 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
   </div>
 </section>
 
-<!-- Pathways -->
+<!-- ═══ ATTRACT: Pathways ═══ -->
 <section class="pathways-section">
   <div class="pathways-inner">
     <p class="pathways-label">Two Ways to Make a Difference</p>
@@ -1094,9 +889,7 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
         <p>
           Purchase professional design credits for your existing or future branding requirements. Logo design, company profiles, signage, social media graphics — crafted by skilled human designers with purpose behind every pixel.
         </p>
-        <button type="button" class="pathway-cta" onclick="document.getElementById('enquirySection').scrollIntoView({behavior:'smooth'})">
-          Explore Design Packages →
-        </button>
+        <button class="btn-gold" onclick="openCaptureModal()" style="width:100%">Come See for Yourself</button>
       </div>
       <div class="pathway pathway-rose">
         <div class="pathway-number">Pathway 02</div>
@@ -1104,40 +897,13 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
         <p>
           Prefer to make a direct contribution? Support ACC with a once-off or monthly donation of your choice. No business participation required — just the desire to make a lasting difference in a child's education.
         </p>
-        <a href="https://fundraise.accprivateschool.com/gift" class="pathway-cta">
-          Make a Difference Today →
-        </a>
+        <a href="https://fundraise.accprivateschool.com/gift" class="btn-outline" style="width:100%;display:inline-block;text-align:center">Make a Difference Today</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- How It Works -->
-<section class="how-section">
-  <div class="how-inner">
-    <h2>How It <em>Works</em></h2>
-    <p>Simple, transparent, and purposeful — from enquiry to impact.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-number">1</div>
-        <h4>Submit Enquiry</h4>
-        <p>Tell us about your design needs using the form below.</p>
-      </div>
-      <div class="step">
-        <div class="step-number">2</div>
-        <h4>Receive Quote</h4>
-        <p>We prepare a tailored proposal with transparent pricing.</p>
-      </div>
-      <div class="step">
-        <div class="step-number">3</div>
-        <h4>Create Impact</h4>
-        <p>Approve and pay — ACC receives support instantly.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Meet Matilda -->
+<!-- ═══ Meet Matilda ═══ -->
 <section class="founder-section">
   <div class="founder-glow"></div>
   <div class="founder-inner">
@@ -1166,97 +932,13 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
   </div>
 </section>
 
-<!-- Direct Purchase -->
-<section class="purchase-section" id="purchaseSection">
-  <div class="purchase-inner">
-    <h2>Ready to Purchase?</h2>
-    <p class="subtitle">Buy design credits now and support ACC instantly.</p>
-    <div class="purchase-card">
-      <h3>Purchase Design Credits</h3>
-      <p>
-        Already know what you need? Purchase design credits directly and our team will begin work immediately. Every qualifying purchase sends instant support to ACC Private School.
-      </p>
-      <div class="sponsor-badge">ACC Sponsor ID: 14441436 · Accelerated Christian College</div>
-      <a href="https://brandsavage.com/checkout?sponsor=14441436" class="btn-purchase" target="_blank" rel="noopener" onclick="if(typeof fbq!=='undefined')fbq('track','InitiateCheckout');if(typeof lintrk!=='undefined')lintrk('track',{conversion_id:12345});">
-        Buy Design Credits Now
-      </a>
-      <p class="purchase-note">
-        Secure checkout via BrandSavage. Design credits are valid for 12 months.<br>
-        Questions? <a href="mailto:donate@accollege.co.za">Contact us</a>.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- Enquiry Form -->
-<section class="enquiry-section" id="enquirySection">
-  <div class="enquiry-inner">
-    <h2>Request Information</h2>
-    <p class="subtitle">We'll reply within 24 hours with package details and next steps.</p>
-    <div class="form-card">
-      <form id="enquiryForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="firstName">First name *</label>
-            <input type="text" id="firstName" name="firstName" required placeholder="Your first name">
-          </div>
-          <div class="form-group">
-            <label for="lastName">Last name *</label>
-            <input type="text" id="lastName" name="lastName" required placeholder="Your last name">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="businessName">Business name *</label>
-            <input type="text" id="businessName" name="businessName" required placeholder="Your business name">
-          </div>
-          <div class="form-group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" required placeholder="you@business.com">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="phone">Phone / WhatsApp</label>
-            <input type="tel" id="phone" name="phone" placeholder="+27 ...">
-          </div>
-          <div class="form-group">
-            <label for="interest">I'm interested in *</label>
-            <select id="interest" name="interest" required>
-              <option value="">Select an option</option>
-              <option value="design">Design services</option>
-              <option value="referrals">Referral programme</option>
-              <option value="both">Both</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="notes">What would you like to update or explore?</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Tell us about your project, your network, or any questions..."></textarea>
-        </div>
-        <div class="checkbox-group">
-          <input type="checkbox" id="updates" name="updates">
-          <label for="updates">I'd like to receive occasional updates about ACC's fundraising campaigns</label>
-        </div>
-        <button type="submit" id="submitBtn">Send Enquiry</button>
-        <p class="form-note">Design work is quoted before you decide. Promoter terms apply. Earnings depend on qualifying activity. Participation is voluntary.</p>
-      </form>
-      <div class="success-state" id="successSection">
-        <h3>Thank You</h3>
-        <p>Your enquiry has been received. We'll send you the relevant information within 24 hours.</p>
-        <a href="https://fundraise.accprivateschool.com/gift" class="btn-primary">Explore Direct Giving</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Statement Banner -->
+<!-- ═══ Statement Banner ═══ -->
 <section class="statement-banner">
   <h2>A fundraiser ends.<br><em>A foundation lasts.</em></h2>
   <p>Empowering businesses. Supporting causes. Creating legacies.</p>
 </section>
 
-<!-- Footer -->
+<!-- ═══ Footer ═══ -->
 <footer class="site-footer">
   <div class="footer-inner">
     <img src="/images/acc-logo.jpg" alt="ACC" class="footer-logo" onerror="this.style.display='none'">
@@ -1270,50 +952,153 @@ src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif" 
   </div>
 </footer>
 
+<!-- ═══ CAPTURE: Lead Capture Modal ═══ -->
+<div class="modal-overlay" id="captureModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCaptureModal()">&times;</button>
+    <div id="captureFormContent">
+      <h2>Come See for Yourself</h2>
+      <p class="modal-subtitle">Enter your details and discover how your business can support ACC.</p>
+      <form id="captureForm">
+        <div class="form-group">
+          <label for="capFirstName">First name *</label>
+          <input type="text" id="capFirstName" name="firstName" required placeholder="Your first name">
+        </div>
+        <div class="form-group">
+          <label for="capSurname">Surname *</label>
+          <input type="text" id="capSurname" name="surname" required placeholder="Your surname">
+        </div>
+        <div class="form-group">
+          <label for="capEmail">Email *</label>
+          <input type="email" id="capEmail" name="email" required placeholder="you@business.com">
+        </div>
+        <div class="form-group">
+          <label for="capBusiness">Business name</label>
+          <input type="text" id="capBusiness" name="businessName" placeholder="Your business name (optional)">
+        </div>
+        <div class="form-group">
+          <label for="capMobile">Mobile / WhatsApp</label>
+          <input type="tel" id="capMobile" name="mobile" placeholder="+27 ... (optional)">
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="capConsent" name="consent" required>
+          <label for="capConsent">I consent to being contacted by ACC Private School NPC about the Businesses with Heart campaign. *</label>
+        </div>
+        <p class="privacy-note">
+          We respect your privacy. Your information will not be shared with third parties. 
+          <a href="https://fundraise.accprivateschool.com/privacy" target="_blank">Privacy Policy</a>
+        </p>
+        <button type="submit" class="modal-submit" id="captureSubmit">Watch the Overview</button>
+      </form>
+    </div>
+    <div class="modal-success" id="captureSuccess">
+      <h3>Thank You</h3>
+      <p>Your information has been received. A link to revisit this overview has been sent to your email.</p>
+      <button class="btn-gold" onclick="closeCaptureModal(); openRevealModal();">Watch the Overview Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REVEAL: Video Modal ═══ -->
+<div class="modal-overlay video-modal" id="revealModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeRevealModal()">&times;</button>
+    <div class="video-wrap">
+      <video id="overviewVideo" src="/the-answer.mp4" controls playsinline poster="/images/acc-logo.jpg"></video>
+    </div>
+    <div class="video-cta">
+      <p>Interested in exploring design credits for your business?</p>
+      <button class="btn-gold" onclick="closeRevealModal(); window.location.href='https://fundraise.accprivateschool.com/gift'">See What's Next</button>
+    </div>
+  </div>
+</div>
+
 <script>
-  document.getElementById('enquiryForm').addEventListener('submit', async function(e) {
+  // Modal functions
+  function openCaptureModal() {
+    document.getElementById('captureModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (typeof fbq !== 'undefined') fbq('track', 'InitiateCheckout');
+    if (typeof lintrk !== 'undefined') lintrk('track', {conversion_id: 12345});
+  }
+  function closeCaptureModal() {
+    document.getElementById('captureModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function openRevealModal() {
+    document.getElementById('revealModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    const video = document.getElementById('overviewVideo');
+    if (video) video.play();
+  }
+  function closeRevealModal() {
+    document.getElementById('revealModal').classList.remove('active');
+    document.body.style.overflow = '';
+    const video = document.getElementById('overviewVideo');
+    if (video) { video.pause(); video.currentTime = 0; }
+  }
+
+  // Close modals on overlay click
+  document.getElementById('captureModal').addEventListener('click', function(e) {
+    if (e.target === this) closeCaptureModal();
+  });
+  document.getElementById('revealModal').addEventListener('click', function(e) {
+    if (e.target === this) closeRevealModal();
+  });
+
+  // Form submission
+  document.getElementById('captureForm').addEventListener('submit', async function(e) {
     e.preventDefault();
-    const btn = document.getElementById('submitBtn');
+    const btn = document.getElementById('captureSubmit');
     btn.disabled = true;
     btn.textContent = 'Sending...';
 
-    if (typeof fbq !== 'undefined') fbq('track', 'Lead');
-    if (typeof lintrk !== 'undefined') lintrk('track', {conversion_id: 12346});
-
     const payload = {
-      firstName: document.getElementById('firstName').value.trim(),
-      lastName: document.getElementById('lastName').value.trim(),
-      businessName: document.getElementById('businessName').value.trim(),
-      email: document.getElementById('email').value.trim(),
-      phone: document.getElementById('phone').value.trim(),
-      interest: document.getElementById('interest').value,
-      notes: document.getElementById('notes').value.trim(),
-      updates: document.getElementById('updates').checked
+      firstName: document.getElementById('capFirstName').value.trim(),
+      lastName: document.getElementById('capSurname').value.trim(),
+      email: document.getElementById('capEmail').value.trim(),
+      businessName: document.getElementById('capBusiness').value.trim(),
+      mobile: document.getElementById('capMobile').value.trim(),
+      consent: document.getElementById('capConsent').checked,
+      campaign: 'businesses-with-heart',
+      source: 'acc-business-landing',
+      tag: 'acc-business-enquiry'
     };
 
     try {
-      const res = await fetch('/api/business', {
+      // Save to GCC
+      const gccRes = await fetch('/api/business', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      const result = await res.json();
+      const gccResult = await gccRes.json();
 
-      if (result.success) {
-        document.getElementById('enquiryForm').style.display = 'none';
-        document.getElementById('successSection').classList.add('show');
-        window.scrollTo({ top: document.getElementById('enquirySection').offsetTop - 20, behavior: 'smooth' });
-        if (typeof fbq !== 'undefined') fbq('track', 'CompleteRegistration');
-        if (typeof lintrk !== 'undefined') lintrk('track', {conversion_id: 12347});
+      if (gccResult.success) {
+        // Fire tracking
+        if (typeof fbq !== 'undefined') fbq('track', 'Lead');
+        if (typeof lintrk !== 'undefined') lintrk('track', {conversion_id: 12346});
+
+        // Show success
+        document.getElementById('captureFormContent').style.display = 'none';
+        document.getElementById('captureSuccess').classList.add('show');
       } else {
-        alert(result.error || 'Something went wrong. Please try again.');
+        alert(gccResult.error || 'Something went wrong. Please try again.');
         btn.disabled = false;
-        btn.textContent = 'Send Enquiry';
+        btn.textContent = 'Watch the Overview';
       }
     } catch (err) {
       alert('Connection error. Please try again.');
       btn.disabled = false;
-      btn.textContent = 'Send Enquiry';
+      btn.textContent = 'Watch the Overview';
+    }
+  });
+
+  // Escape key closes modals
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeCaptureModal();
+      closeRevealModal();
     }
   });
 </script>
