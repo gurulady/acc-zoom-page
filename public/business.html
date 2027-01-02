@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0e1a">
 <meta name="description" content="Businesses with Heart — Support ACC Private School through professional design services. A fundraiser ends. A foundation lasts.">
 <title>Businesses with Heart | ACC Private School</title>
@@ -11,28 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
-
-<!-- Tracking placeholders -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','YOUR_FB_PIXEL_ID');fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=YOUR_FB_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
-
-<script>
-_linkedin_partner_id="YOUR_LINKEDIN_PARTNER_ID";
-window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];
-window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-</script>
-<script>(function(l){if(!l){window.lintrk=function(a,b){window.lintrk.q.push([a,b])};window.lintrk.q=[]}var s=document.getElementsByTagName("script")[0];var b=document.createElement("script");b.type="text/javascript";b.async=true;b.src="https://snap.licdn.com/li.lms-analytics/insight.min.js";s.parentNode.insertBefore(b,s);})(window.lintrk);</script>
-<noscript><img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=YOUR_LINKEDIN_PARTNER_ID&fmt=gif"/></noscript>
 
 <style>
 /* ═══ MIDNIGHT GLAMOUR — Design Tokens ═══ */
@@ -337,6 +316,20 @@ body{font-family:var(--font-body);background:var(--midnight);color:var(--champag
 .mg-section-blush .mg-founder-content .mg-founder-close{font-weight:600}
 .mg-section-ivory .mg-statement h2 em{color:#76551a}
 .mg-header-brand span{color:var(--champagne-70)}
+
+.mg-preview-note{font-size:.73rem;color:var(--champagne-70);margin-bottom:1rem}
+.mg-decision-modal{max-width:610px}
+.mg-decision-story{background:rgba(245,230,184,.07);border:1px solid var(--gold-15);border-radius:12px;padding:1rem;color:var(--champagne);font-size:.92rem;margin-bottom:1.2rem}
+.mg-next-list{display:grid;gap:.65rem}
+.mg-next-option{display:block;width:100%;text-align:left;text-decoration:none;cursor:pointer;background:rgba(245,230,184,.06);border:1px solid var(--gold-30);color:var(--champagne);border-radius:12px;padding:.9rem 1rem;font-family:var(--font-body);font-size:.93rem;line-height:1.45}
+.mg-next-option:hover,.mg-next-option:focus-visible{background:rgba(201,162,39,.15);border-color:var(--gold)}
+.mg-next-option strong,.mg-next-option span{display:block}
+.mg-next-option span{font-size:.8rem;margin-top:.25rem;color:var(--champagne-70)}
+.mg-donor-story{border-radius:15px;background:var(--blush);color:var(--navy-text);padding:1.25rem;margin-bottom:1.2rem;text-align:left}
+.mg-donor-story h2,.mg-donor-story h2 em,.mg-donor-story .mg-founder-intro,.mg-donor-story .mg-founder-close{color:#76551a}
+.mg-donor-story p{color:var(--navy-text);font-weight:400}
+.mg-donor-story img{display:block;width:130px;height:165px;object-fit:cover;border-radius:12px;margin:0 auto 1rem}
+.mg-checkbox + .mg-checkbox{margin-top:.8rem}
 </style>
 </head>
 <body>
@@ -356,6 +349,7 @@ body{font-family:var(--font-body);background:var(--midnight);color:var(--champag
 <section class="mg-hero">
   <div class="mg-hero-content">
     <div class="mg-hero-panel">
+      <p class="mg-preview-note">PRIVATE REVIEW · No registrations, emails or payments are processed by this preview.</p>
       <p class="mg-eyebrow">ACC Legacy Project</p>
       <h1>Businesses <em>with Heart</em></h1>
       <p class="mg-hero-subtitle">What if growing your business could help keep a child in school?</p>
@@ -383,7 +377,7 @@ body{font-family:var(--font-body);background:var(--midnight);color:var(--champag
         <div class="mg-card-label">Pathway 02</div>
         <h3>Give From the Heart</h3>
         <p>Prefer to make a direct contribution? Support ACC with a once-off or monthly donation of your choice. No business participation required — just the desire to make a lasting difference in a child's education.</p>
-        <a href="https://fundraise.accprivateschool.com/gift" class="mg-btn-outline">Make a Difference Today</a>
+        <button class="mg-btn-outline" onclick="openCaptureModal('donor')">Make a Difference Today</button>
       </div>
     </div>
   </div>
@@ -444,8 +438,8 @@ body{font-family:var(--font-body);background:var(--midnight);color:var(--champag
   <div class="mg-modal">
     <button class="mg-modal-close" onclick="closeCaptureModal()">&times;</button>
     <div id="captureFormWrap">
-      <h2>Come See for Yourself</h2>
-      <p class="mg-modal-subtitle">Enter your details and discover how your business can support ACC.</p>
+      <h2 id="captureHeading">Come See for Yourself</h2>
+      <p class="mg-modal-subtitle" id="captureDescription">Register your interest to watch the three-minute overview.</p>
       <form id="captureForm" novalidate>
         <div class="mg-form-group" id="fg-firstName">
           <label>First name <span class="req">*</span></label>
@@ -462,19 +456,11 @@ body{font-family:var(--font-body);background:var(--midnight);color:var(--champag
           <input type="email" id="capEmail" name="email" placeholder="you@business.com" maxlength="254">
           <span class="mg-form-error" id="err-email">Please enter a valid email address.</span>
         </div>
-        <div class="mg-form-group" id="fg-business">
-          <label>Business name</label>
-          <input type="text" id="capBusiness" name="businessName" placeholder="Your business name (optional)" maxlength="120">
-        </div>
-        <div class="mg-form-group" id="fg-mobile">
-          <label>Mobile / WhatsApp</label>
-          <input type="tel" id="capMobile" name="mobile" placeholder="+27 82 123 4567 (optional)">
-          <span class="mg-form-error" id="err-mobile">Please enter a valid mobile number with country code.</span>
-        </div>
         <div class="mg-checkbox" id="fg-consent">
           <input type="checkbox" id="capConsent" name="consent">
-          <label for="capConsent">I consent to being contacted by ACC Private School NPC about the Businesses with Heart campaign. <span class="req">*</span></label>
+          <label for="capConsent">I agree that ACC Private School NPC may contact me about my request. <span class="req">*</span></label>
         </div>
+        <div class="mg-checkbox"><input type="checkbox" id="capUpdates"><label for="capUpdates">Send me future ACC news and updates (optional).</label></div>
         <span class="mg-form-error" id="err-consent" style="margin-bottom:1rem;display:none">Please consent to being contacted to continue.</span>
         <p class="mg-form-privacy">We respect your privacy. <a href="https://fundraise.accprivateschool.com/privacy" target="_blank">Privacy Policy</a></p>
         <button type="submit" class="mg-form-submit" id="captureSubmit">Watch the Overview</button>
@@ -497,143 +483,101 @@ body{font-family:var(--font-body);background:var(--midnight);color:var(--champag
     </div>
     <div class="mg-video-cta">
       <p>Interested in exploring design credits for your business?</p>
-      <button class="mg-btn-gold" onclick="closeRevealModal();window.location.href='https://fundraise.accprivateschool.com/gift'">See What's Next</button>
+      <button class="mg-btn-gold" onclick="closeRevealModal();showPanel('nextModal')">See What's Next</button>
     </div>
   </div>
 </div>
 
+
+<!-- Review-only B-FLOW decision and donor popups -->
+<div class="mg-modal-overlay" id="nextModal">
+  <div class="mg-modal mg-decision-modal" role="dialog" aria-modal="true" aria-label="Your next step">
+    <button class="mg-modal-close" aria-label="Close" onclick="closePanel('nextModal')">&times;</button>
+    <h2>You're All Set!</h2>
+    <p class="mg-modal-subtitle">Thank you for taking a moment to discover how your business can support ACC.</p>
+    <p class="mg-decision-story">Since founding ACC in 1993 with 17 learners, my mission has been to protect a child's opportunity to learn. Your business can help us build a lasting foundation. — Matilda</p>
+    <div class="mg-next-list">
+      <a class="mg-next-option" href="https://acc.brandsavage.com/pricing" target="_blank" rel="noopener"><strong>Purchase Design Credits</strong><span>View official ACC packages and pricing. Opens the official website.</span></a>
+      <button class="mg-next-option" onclick="closePanel('nextModal');showPanel('callbackModal')"><strong>Request a Personal Call</strong><span>Let's discuss your branding needs, at a convenient time.</span></button>
+      <a class="mg-next-option" href="https://zoom.accprivateschool.com/" target="_blank" rel="noopener"><strong>Attend the Next Live Presentation</strong><span>Explore the full picture. Existing ACC event page opens.</span></a>
+      <button class="mg-next-option" onclick="closePanel('nextModal');showPanel('agencyModal')"><strong>Explore Owning a Virtual Branding Agency</strong><span>Learn about the business pathway under ACC.</span></button>
+    </div>
+  </div>
+</div>
+<div class="mg-modal-overlay" id="donorModal">
+  <div class="mg-modal mg-decision-modal" role="dialog" aria-modal="true" aria-label="Give From the Heart">
+    <button class="mg-modal-close" aria-label="Close" onclick="closePanel('donorModal')">&times;</button>
+    <h2>Give From the Heart</h2>
+    <p class="mg-modal-subtitle">Help protect a child's education.</p>
+    <div class="mg-donor-story" id="donorStory"></div>
+    <a class="mg-btn-gold" href="https://fundraise.accprivateschool.com/gift#donateSection" target="_blank" rel="noopener">Choose Your Donation</a>
+    <p class="mg-modal-subtitle" style="margin-top:1rem;margin-bottom:0">Opens the existing live donation page. No payment is made by this preview.</p>
+  </div>
+</div>
+<div class="mg-modal-overlay" id="callbackModal">
+  <div class="mg-modal" role="dialog" aria-modal="true" aria-label="Request a personal call">
+    <button class="mg-modal-close" aria-label="Close" onclick="closePanel('callbackModal')">&times;</button>
+    <h2>Request a Personal Call</h2>
+    <p class="mg-modal-subtitle">Your name and email are already provided. Just let us know when to call.</p>
+    <form id="callbackForm">
+      <div class="mg-form-group"><label for="callMobile">Mobile / WhatsApp with country code *</label><input id="callMobile" type="tel" required placeholder="+27 82 123 4567"></div>
+      <div class="mg-form-group"><label for="callTime">Preferred day and time, including time zone *</label><input id="callTime" type="text" required placeholder="e.g. Tuesday 10am SAST"></div>
+      <button class="mg-form-submit" type="submit">Request a Callback</button>
+    </form>
+    <p id="callbackResult" class="mg-decision-story" hidden>Preview complete. No callback request has actually been sent.</p>
+  </div>
+</div>
+<div class="mg-modal-overlay" id="agencyModal">
+  <div class="mg-modal" role="dialog" aria-modal="true" aria-label="Explore a virtual branding agency">
+    <button class="mg-modal-close" aria-label="Close" onclick="closePanel('agencyModal')">&times;</button>
+    <h2>Own Your Virtual Branding Agency</h2>
+    <p class="mg-decision-story">You refer. We design. Explore the opportunity to build your own business while helping ACC build a sustainable foundation.</p>
+    <div class="mg-next-list">
+      <button class="mg-next-option" onclick="closePanel('agencyModal');showPanel('callbackModal')"><strong>Request a Call</strong><span>Ask your questions first.</span></button>
+      <a class="mg-next-option" href="https://zoom.accprivateschool.com/" target="_blank" rel="noopener"><strong>Join a Live Presentation</strong></a>
+      <a class="mg-next-option" href="https://acc.brandsavage.com/" target="_blank" rel="noopener"><strong>Explore the Official ACC Website</strong><span>ACC-attributed website; signup guide to be verified before release.</span></a>
+    </div>
+  </div>
+</div>
 <script>
-  // ── Modal Controls ──
-  function openCaptureModal(){
-    document.getElementById('captureModal').classList.add('active');
-    document.body.style.overflow='hidden';
-    if(typeof fbq!=='undefined')fbq('track','InitiateCheckout');
-    if(typeof lintrk!=='undefined')lintrk('track',{conversion_id:12345});
-  }
-  function closeCaptureModal(){
-    document.getElementById('captureModal').classList.remove('active');
-    document.body.style.overflow='';
-    clearErrors();
-  }
-  function openRevealModal(){
-    document.getElementById('revealModal').classList.add('active');
-    document.body.style.overflow='hidden';
-    var v=document.getElementById('overviewVideo');
-    if(v)v.play().catch(function(){});
-  }
-  function closeRevealModal(){
-    document.getElementById('revealModal').classList.remove('active');
-    document.body.style.overflow='';
-    var v=document.getElementById('overviewVideo');
-    if(v){v.pause();v.currentTime=0;}
-  }
-
-  // Click overlay to close
-  document.getElementById('captureModal').addEventListener('click',function(e){if(e.target===this)closeCaptureModal()});
-  document.getElementById('revealModal').addEventListener('click',function(e){if(e.target===this)closeRevealModal()});
-
-  // Escape key
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCaptureModal();closeRevealModal();}});
-
-  // ── Inline Validation ──
-  function showError(fieldId,message){
-    var group=document.getElementById('fg-'+fieldId);
-    var err=document.getElementById('err-'+fieldId);
-    if(group)group.classList.add('has-error');
-    if(err){err.textContent=message||err.dataset.default;err.classList.add('show');}
-  }
-  function clearErrors(){
-    document.querySelectorAll('.mg-form-group.has-error').forEach(function(el){el.classList.remove('has-error');});
-    document.querySelectorAll('.mg-form-error.show').forEach(function(el){el.classList.remove('show');});
-    document.getElementById('err-consent').style.display='none';
-  }
-
-  // Real-time validation
-  document.getElementById('capEmail').addEventListener('blur',function(){
-    var val=this.value.trim();
-    if(val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val))showError('email','Please enter a valid email address.');
-    else document.getElementById('fg-email').classList.remove('has-error');
+(function(){
+  'use strict';
+  var currentPath='business', captured=false;
+  var $=function(id){return document.getElementById(id)};
+  window.showPanel=function(id){$(id).classList.add('active');document.body.style.overflow='hidden'};
+  window.closePanel=function(id){$(id).classList.remove('active');if(!document.querySelector('.mg-modal-overlay.active'))document.body.style.overflow=''};
+  function next(){if(currentPath==='donor')showPanel('donorModal');else openRevealModal()}
+  window.openCaptureModal=function(path){
+    currentPath=path==='donor'?'donor':'business';
+    if(captured){next();return}
+    $('captureHeading').textContent=currentPath==='donor'?'Make a Difference Today':'Come See for Yourself';
+    $('captureDescription').textContent=currentPath==='donor'?'Register your interest and discover the ACC Legacy Project.':'Register your interest to watch the three-minute overview.';
+    $('captureSubmit').textContent=currentPath==='donor'?'Continue to Give From the Heart':'Watch the Overview';
+    showPanel('captureModal');
+  };
+  window.closeCaptureModal=function(){closePanel('captureModal');clearErrors()};
+  window.openRevealModal=function(){showPanel('revealModal');$('overviewVideo').play().catch(function(){})};
+  window.closeRevealModal=function(){closePanel('revealModal');$('overviewVideo').pause()};
+  function clearErrors(){document.querySelectorAll('.mg-form-group.has-error').forEach(e=>e.classList.remove('has-error'));document.querySelectorAll('.mg-form-error.show').forEach(e=>e.classList.remove('show'));$('err-consent').style.display='none'}
+  function error(field){$('fg-'+field).classList.add('has-error');$('err-'+field).classList.add('show')}
+  $('captureForm').addEventListener('submit',function(e){
+    e.preventDefault();clearErrors();
+    var valid=true;
+    if(!$('capFirstName').value.trim()){error('firstName');valid=false}
+    if(!$('capSurname').value.trim()){error('surname');valid=false}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('capEmail').value.trim())){error('email');valid=false}
+    if(!$('capConsent').checked){$('err-consent').style.display='block';valid=false}
+    if(!valid)return;
+    // Private design review only. Do not send, store, or persist contact data.
+    captured=true; $('captureForm').reset(); closeCaptureModal(); next();
   });
-  document.getElementById('capMobile').addEventListener('blur',function(){
-    var val=this.value.trim();
-    if(val && !val.replace(/\D/g,'').match(/^\d{7,16}$/))showError('mobile','Please enter a valid mobile number with country code (e.g. +27 82 123 4567).');
-    else document.getElementById('fg-mobile').classList.remove('has-error');
-  });
-
-  // ── Form Submission ──
-  document.getElementById('captureForm').addEventListener('submit',async function(e){
-    e.preventDefault();
-    clearErrors();
-
-    var firstName=document.getElementById('capFirstName').value.trim();
-    var surname=document.getElementById('capSurname').value.trim();
-    var email=document.getElementById('capEmail').value.trim();
-    var businessName=document.getElementById('capBusiness').value.trim();
-    var mobile=document.getElementById('capMobile').value.trim();
-    var consent=document.getElementById('capConsent').checked;
-    var hasError=false;
-
-    if(!firstName){showError('firstName');hasError=true;}
-    if(!surname){showError('surname');hasError=true;}
-    if(!email){showError('email','Please enter your email address.');hasError=true;}
-    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showError('email');hasError=true;}
-    if(mobile && !mobile.replace(/\D/g,'').match(/^\d{7,16}$/)){showError('mobile');hasError=true;}
-    if(!consent){document.getElementById('err-consent').style.display='block';hasError=true;}
-
-    if(hasError)return;
-
-    var btn=document.getElementById('captureSubmit');
-    btn.disabled=true;
-    btn.textContent='Sending...';
-
-    var payload={
-      firstName:firstName,
-      surname:surname,
-      email:email,
-      businessName:businessName||undefined,
-      mobile:mobile||undefined,
-      consent:consent,
-      source:'acc-business-bflow',
-      campaign:'businesses-with-heart'
-    };
-
-    try{
-      var res=await fetch('/api/business',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-      var data=await res.json();
-
-      if(data.success){
-        if(typeof fbq!=='undefined')fbq('track','Lead');
-        if(typeof lintrk!=='undefined')lintrk('track',{conversion_id:12346});
-
-        // Show success, then open video immediately
-        document.getElementById('captureFormWrap').style.display='none';
-        document.getElementById('captureSuccess').classList.add('show');
-
-        // Auto-open video after brief delay
-        setTimeout(function(){
-          closeCaptureModal();
-          openRevealModal();
-        },1500);
-      }else{
-        // Show server validation errors
-        if(data.errors){
-          Object.keys(data.errors).forEach(function(key){
-            var fieldMap={lastName:'surname',phone:'mobile'};
-            var fieldId=fieldMap[key]||key;
-            showError(fieldId,data.errors[key]);
-          });
-        }else{
-          showError('email',data.error||'Something went wrong. Please try again.');
-        }
-        btn.disabled=false;
-        btn.textContent='Watch the Overview';
-      }
-    }catch(err){
-      showError('email','Connection error. Please check your internet and try again.');
-      btn.disabled=false;
-      btn.textContent='Watch the Overview';
-    }
-  });
+  $('callbackForm').addEventListener('submit',function(e){e.preventDefault();this.reset();this.hidden=true;$('callbackResult').hidden=false});
+  var story=document.querySelector('.mg-founder-content').cloneNode(true);
+  var portrait=document.querySelector('.mg-founder-portrait img').cloneNode(true);
+  $('donorStory').appendChild(portrait);$('donorStory').appendChild(story);
+  document.querySelectorAll('.mg-modal-overlay').forEach(function(panel){panel.addEventListener('click',function(e){if(e.target===panel){if(panel.id==='revealModal')closeRevealModal();else closePanel(panel.id)}})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.mg-modal-overlay.active').forEach(function(panel){if(panel.id==='revealModal')closeRevealModal();else closePanel(panel.id)})}});
+})();
 </script>
 </body>
 </html>
