@@ -332,6 +332,21 @@ body{font-family:var(--font-body);background:var(--midnight);color:var(--champag
 .mg-donor-story p{color:var(--navy-text);font-weight:400}
 .mg-donor-story img{display:block;width:130px;height:165px;object-fit:cover;border-radius:12px;margin:0 auto 1rem}
 .mg-checkbox + .mg-checkbox{margin-top:.8rem}
+
+#agencyModal .mg-modal h2{font-size:clamp(1.4rem,5.5vw,1.85rem);line-height:1.2;padding:0 1.4rem;margin-bottom:1.25rem}
+#agencyModal .mg-agency-feature-panel{border:1px solid var(--gold-30);border-radius:16px;padding:1.15rem;background:radial-gradient(ellipse at top right,rgba(196,119,134,.16),transparent 65%),rgba(245,230,184,.05);margin-bottom:1.15rem}
+.mg-agency-mechanism{text-align:center;font-family:var(--font-display);font-size:clamp(1.05rem,4vw,1.3rem);line-height:1.65;font-weight:400;color:var(--champagne)}
+.mg-agency-mechanism strong{font-weight:700;color:var(--gold-bright)}
+.mg-agency-mechanism span{font-weight:700;color:#e8bfc2;white-space:nowrap}
+.mg-agency-qualifier{text-align:center;color:var(--champagne-70);font-size:.76rem;margin:.25rem 0 1rem}
+.mg-agency-checks{list-style:none;display:grid;gap:.65rem;border-top:1px solid var(--gold-20);padding-top:.95rem}
+.mg-agency-checks li{display:flex;align-items:center;gap:.65rem;font-weight:500;color:var(--champagne);font-size:.9rem}
+.mg-agency-checks li::before{content:'✓';display:grid;place-items:center;flex:0 0 1.4rem;height:1.4rem;border-radius:50%;color:var(--midnight);background:var(--gold-bright);font-weight:700}
+#agencyModal .mg-fast-track{background:linear-gradient(135deg,#f1d795,#c6a15b);color:var(--midnight);border-color:#f1d795;box-shadow:var(--shadow-gold);padding:1rem 1.1rem}
+#agencyModal .mg-fast-track:hover,#agencyModal .mg-fast-track:focus-visible{background:linear-gradient(135deg,#f6e5bf,#d1b16b)}
+#agencyModal .mg-fast-track strong{font-family:var(--font-display);font-size:1.2rem}
+#agencyModal .mg-fast-track span{color:var(--midnight);font-weight:500}
+#agencyModal .mg-fast-track-label{font-weight:700!important;margin-top:.65rem;padding-top:.5rem;border-top:1px solid rgba(15,29,58,.2)}
 </style>
 </head>
 <body>
@@ -534,11 +549,15 @@ body{font-family:var(--font-body);background:var(--midnight);color:var(--champag
   <div class="mg-modal" role="dialog" aria-modal="true" aria-label="Explore a virtual branding agency">
     <button class="mg-modal-close" aria-label="Close" onclick="closePanel('agencyModal')">&times;</button>
     <h2>Own Your Virtual Branding Agency</h2>
-    <p class="mg-decision-story">You refer. We design. Explore the opportunity to build your own business while helping ACC build a sustainable foundation.</p>
+    <div class="mg-agency-feature-panel">
+      <p class="mg-agency-mechanism">You <strong>REFER.</strong> We <strong>DESIGN.</strong><br>You get <strong>PAID</strong> in <span>ONE SECOND.</span></p>
+      <p class="mg-agency-qualifier">On qualifying referrals.</p>
+      <ul class="mg-agency-checks"><li>100% Human Design</li><li>Unlimited Revisions</li><li>Credits Never Expire</li></ul>
+    </div>
     <div class="mg-next-list">
       <button class="mg-next-option" onclick="closePanel('agencyModal');showPanel('callbackModal')"><strong>Request a Call</strong><span>Ask your questions first.</span></button>
-      <a class="mg-next-option" href="https://zoom.accprivateschool.com/" target="_blank" rel="noopener"><strong>Join a Live Presentation</strong></a>
-      <a class="mg-next-option" href="https://acc.brandsavage.com/" target="_blank" rel="noopener"><strong>Explore the Official ACC Website</strong><span>ACC-attributed website; signup guide to be verified before release.</span></a>
+      <a class="mg-next-option" href="https://zoom.accprivateschool.com/" target="_blank" rel="noopener"><strong>Join a Live Presentation</strong><span>See the full picture, live.</span></a>
+      <a class="mg-next-option mg-fast-track" href="https://zoom.matildacole.com/fast-track" target="_blank" rel="noopener"><strong>Love What You See?</strong><span>No fluff. Fast Track.</span><span class="mg-fast-track-label">Go to the Sign-Up Guide →</span></a>
     </div>
   </div>
 </div>
